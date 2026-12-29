@@ -12,10 +12,10 @@ section{padding:66px 0}h2{font-size:clamp(46px,6.2vw,94px);line-height:1.05}.fil
 dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:#fffcf6;color:inherit}dialog::backdrop{background:#14121ac2}dialog img{width:100%;max-height:53vh;object-fit:contain;border-radius:12px}dialog h3{font-size:44px;line-height:1.08;margin:20px 0}dialog button{float:right;font-size:28px}dialog a{display:inline-block;margin-top:10px}
 @media(max-width:730px){header{padding:20px 0;gap:10px}header>a:first-child{font-size:24px}nav{gap:13px;font-size:14px}.black{padding:10px 14px;font-size:14px}nav a:nth-child(2){display:none}.hero{padding:55px 0 46px}.hero p{max-width:29ch;margin-top:26px}.deck{margin:10px 0 25px;gap:5px}.art{border-radius:12px;aspect-ratio:.88}.card b{font-size:13px;padding:10px 0}.card:nth-child(2){transform:translateY(-9px)}.filters button,.filters button[aria-pressed=true]{padding:9px 13px;font-size:14px}.row{gap:10px;flex-wrap:wrap}.row span{font-size:14px;order:3;width:100%}.experience{grid-template-columns:1fr}.experience span{order:0}section{padding:40px 0}dialog{padding:20px}footer div{gap:15px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style></head>
-<body id="top"><header><a href="#top">Shritha<span style="color:#3855ec">.</span></a><nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a></nav><a class="black" href="mailto:shrithagoud26@gmail.com">Let’s talk ↗</a></header>
+</style><link rel="stylesheet" href="sky.css"></head>
+<body id="top"><div class="sky" aria-hidden="true"></div><header><a href="#top">Shritha<span style="color:#3855ec">.</span></a><nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a></nav><a class="black" href="mailto:shrithagoud26@gmail.com">Let’s talk ↗</a></header>
 <main><div class="hero"><span class="hello">Hey, I’m Shritha!</span>
-<h1>Designer<br><i>&amp;</i> Developer
+<h1><span class="word">Designer</span><br><span class="word second"><i>&amp;</i> Developer</span>
 <svg aria-hidden="true" class="flower" viewBox="0 0 150 150"><g stroke="#191919" stroke-width="3" fill="#ffda3f"><path d="M75 26C94 -11 133 14 115 46C158 41 155 91 122 91C151 125 103 148 90 119C84 161 35 145 45 112C6 135 -10 81 25 75C-8 51 25 14 51 38C44 5 73 -4 75 26Z"/><ellipse cx="75" cy="74" rx="38" ry="37" fill="#fff7e4"/><path d="M56 79Q73 106 94 79" fill="none"/><path stroke-width="6" stroke-linecap="round" d="M66 60v10m18-10v10"/></g></svg>
 <svg class="key" aria-hidden="true" viewBox="0 0 150 130"><g stroke="#181818" stroke-width="3"><rect x="9" y="20" width="132" height="102" rx="21" fill="#181818"/><rect x="8" y="13" width="132" height="103" rx="21" fill="#4760ec"/><rect x="8" y="6" width="132" height="92" rx="21" fill="#9acaff"/><path d="M48 36L29 52L48 68M100 36L119 52L100 68M83 26L65 78" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="8"/></g></svg>
 <svg class="line" aria-hidden="true" viewBox="0 0 420 38"><path d="M6 30Q157 -1 413 14Q199 14 134 33" fill="none" stroke="#ff83ba" stroke-width="8" stroke-linecap="round"/></svg></h1>
@@ -55,11 +55,17 @@ function show(i){
  $('dialog').showModal();$('dialog').scrollTop=0
 }
 $('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()}
-$('.deck').innerHTML=projects.slice(0,3).map(([n,,, ,img],i)=>'<button class="card" onclick="show('+i+')"><div class="art"><img alt="" src="'+img+'.webp"></div><b>'+n+' ↗</b></button>').join('')
+$('.deck').innerHTML=projects.slice(0,3).map(([n,,, ,img],i)=>'<button class="card" onclick="show('+i+')"><div class="art"><img alt="" src="'+img+'.webp"></div><b>'+n+' <span>↗</span></b></button>').join('')
 function filter(g){
  $('.filters').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===g))
- $('#list').innerHTML=projects.map(([n,c,t],i)=>g&&c!==g?'':'<button class="row" onclick="show('+i+')"><b>'+n+'</b><span>'+t+'</span><em>↗</em></button>').join('')
+ $('#list').innerHTML=projects.map(([n,c,t,,img],i)=>{
+ if(g&&c!==g)return ''
+ const tone=['#ffd7ac','#e5dafa','#c4e5ff','#ffcee7','#d6efcd','#ffe788'][i%6]
+ const symbol=['✺','✿','◐','✦','✳','⌁'][i%6]
+ const cover=img?'<img loading="lazy" src="'+img+'.webp" alt="">':'<i class="symbol" aria-hidden="true">'+symbol+'</i>'
+ return '<button class="row" style="--tone:'+tone+';animation-delay:'+Math.min(i,5)*.04+'s" onclick="show('+i+')">'+cover+'<b>'+n+'</b><span>'+t+'</span><em>↗</em></button>'
+}).join('')
 }
 $('.filters').innerHTML=groups.map((n,i)=>'<button onclick="filter('+i+')">'+n+'</button>').join('')
 filter(0)
-</script></body></html>
+</script><script src="motion.js"></script></body></html>
