@@ -1,27 +1,53 @@
-const sky=$('.sky'), hero=$('.hero')
-const cloud='<svg class="horizon" viewBox="0 0 1440 500" preserveAspectRatio="none"><path fill="#fffdf7" d="M0 25Q143 -10 185 125Q310 88 322 222Q424 197 461 290Q503 268 552 323Q701 257 807 344Q831 278 925 292Q962 201 1074 215Q1083 108 1180 134Q1210 18 1330 73Q1381 4 1440 23V500H0Z"/></svg>'
-sky.innerHTML=cloud.replace('horizon','horizon far')+cloud
-;[[8,31,36],[26,21,21],[72,22,38],[91,37,48],[20,53,30],[79,52,24],[39,15,16],[15,20,14],[87,19,15]].forEach(([x,y,size],i)=>{
- sky.insertAdjacentHTML('beforeend','<span class="spark" style="left:'+x+'%;top:'+y+'%;font-size:'+size+'px;animation-delay:-'+i*.45+'s">✦</span>')
+function jump(group){
+ filter(group)
+ $('#work').scrollIntoView()
+}
+const pile=$('.pile'),profile=$('.profile'),dock=$('nav'),eyes=$('.eyes')
+pile.innerHTML=projects.slice(0,3).map(([name,g,,,img],i)=>
+ '<button class="glass" style="--i:'+(i-2)+'"><img alt="" src="'+img+'.webp"><span><small>'+groups[g]+'</small><b>'+name+'</b><small>View project</small></span><strong>↗</strong></button>').join('')
+pile.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+ if(matchMedia('(hover:none)').matches&&!pile.classList.contains('open')){pile.classList.add('open');return}
+ show(i)
 })
-new ResizeObserver(()=>sky.style.height=hero.offsetTop+hero.offsetHeight+$('.deck').offsetHeight*.6+'px').observe(document.body)
-const motion=matchMedia('(prefers-reduced-motion: no-preference)')
-if(motion.matches){
- const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
- if(entry.isIntersecting){entry.target.classList.add('seen');observer.unobserve(entry.target)}
- }))
- document.querySelectorAll('section,.experience,footer>a').forEach(node=>{node.classList.add('enter');observer.observe(node)})
- hero.onpointermove=e=>{
- if(e.pointerType!=='mouse')return
- hero.style.setProperty('--x',(e.clientX/innerWidth-.5)*40+'px')
- hero.style.setProperty('--y',(e.clientY/innerHeight-.5)*32+'px')
- }
- document.querySelectorAll('.card').forEach(card=>{
- card.onpointermove=e=>{
- if(e.pointerType!=='mouse')return
- const r=card.getBoundingClientRect()
- card.style.setProperty('--rx',(0.5-(e.clientY-r.top)/r.height)*19+'deg')
- card.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*19+'deg')
- }
+profile.onclick=()=>profile.setAttribute('aria-expanded',profile.getAttribute('aria-expanded')!=='true')
+document.addEventListener('pointerdown',e=>{
+ if(!pile.contains(e.target))pile.classList.remove('open')
+ if(!profile.contains(e.target))profile.setAttribute('aria-expanded','false')
+})
+const icons=[...dock.children]
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+dock.onpointermove=e=>{
+ if(e.pointerType!=='mouse'||reduced.matches)return
+ const box=dock.getBoundingClientRect()
+ icons.forEach((a,i)=>{
+ const distance=Math.abs((e.clientX-box.left)/box.width*4-i-.5)
+ const weight=Math.max(0,1-distance/1.65)**2
+ a.style.setProperty('--zoom',1+.48*weight)
+ a.style.setProperty('--gap',weight*a.offsetWidth*.24+'px')
  })
 }
+dock.onpointerleave=()=>icons.forEach(a=>a.removeAttribute('style'))
+function active(){
+ const line=innerHeight*.45
+ const current=innerHeight+scrollY>=document.documentElement.scrollHeight-4?'#contact':icons.filter(a=>$(a.hash).getBoundingClientRect().top<=line).at(-1)?.hash
+ icons.forEach(a=>a.hash===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+}
+addEventListener('scroll',active,{passive:true})
+active()
+let x=innerWidth*.54,y=innerHeight*.2,tx=x,ty=y,frame=0,gazeX=0,gazeY=3
+function follow(){
+ const dx=tx-x,dy=ty-y,d=Math.max(1,Math.hypot(dx,dy))
+ x+=dx*.17;y+=dy*.17
+ if(d>4){gazeX=dx/d*6;gazeY=dy/d*7}
+ eyes.style.transform='translate3d('+x+'px,'+y+'px,0)'
+ eyes.style.setProperty('--dx',gazeX+'px')
+ eyes.style.setProperty('--dy',gazeY+'px')
+ frame=d>1?requestAnimationFrame(follow):0
+}
+follow()
+addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||reduced.matches)return
+ tx=Math.max(4,Math.min(innerWidth-62,e.clientX+25))
+ ty=Math.max(4,Math.min(innerHeight-42,e.clientY-48))
+ if(!frame)frame=requestAnimationFrame(follow)
+})

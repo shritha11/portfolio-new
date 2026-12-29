@@ -3,31 +3,36 @@
 <meta name="description" content="Explore Shritha’s development projects, product design case studies and graphic work.">
 <style>
 @font-face{font-family:DM;src:url(dm.woff2);font-weight:100 1000;font-display:swap}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#191919;background:#fffcf6;font:500 16px DM,Arial,sans-serif;letter-spacing:-.025em}a,button{font:inherit;color:inherit;letter-spacing:inherit;text-decoration:none;cursor:pointer;border:none;background:none;padding:0}header,nav,.row,footer div,.filters{display:flex;align-items:center;justify-content:space-between;gap:24px}header,main,footer{width:min(90%,1250px);margin:auto}header{padding:29px 0}header>a:first-child{font-size:30px;font-weight:850;letter-spacing:-.075em}nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}.black,.filters button[aria-pressed=true]{background:#181818;color:white;border-radius:50px;padding:13px 23px}.black:hover{background:#344be5}
-.hero{text-align:center;padding:clamp(48px,5vw,92px) 0 68px}.hello{display:inline-block;background:#fbdcee;font-weight:650;padding:9px 21px;border-radius:40px;transform:rotate(-4deg);font-size:clamp(16px,1.45vw,23px)}
-h1,h2,h3{margin:0;font-weight:750;letter-spacing:-.085em}h1{font-size:min(10.7vw,151px);line-height:.93;margin:24px auto 32px;position:relative;width:max-content}h1 i{color:#3855ec;font:italic 1.05em Georgia}h1 svg{position:absolute;pointer-events:none}.flower{width:19%;left:-8%;top:-4%;transform:rotate(-15deg);animation:bob 5s ease-in-out infinite}.key{width:19%;right:-9%;top:1%;transform:rotate(13deg);animation:bob 5s -2s ease-in-out infinite}.line{width:57%;right:-1%;bottom:-11%}@keyframes bob{50%{translate:0 -7px}}
-.hero p{font-size:clamp(17px,1.5vw,23px);max-width:39ch;margin:44px auto 0;line-height:1.4;color:#53514e}
-.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5%;margin:10px 0 110px}.card{text-align:left;transform:rotate(-5deg);transition:.35s}.card:nth-child(2){transform:translateY(-15px)}.card:last-child{transform:rotate(5deg)}.card:hover,.card:focus-visible{transform:translateY(-23px)}.art{aspect-ratio:1.24;border-radius:26px;overflow:hidden;display:grid;place-items:center;background:#d8c7f3;position:relative}.art img{width:100%;display:block}.card:first-child img{height:100%;position:absolute;object-fit:cover}.card:first-child .art:after{content:"PJ Jewellery";font:italic 3.8vw Georgia;position:absolute;color:white;text-shadow:0 2px 10px #000;background:#27090066;inset:0;display:grid;place-items:center}.card:last-child .art{background:#ffb390}.card:last-child img{width:88%;border-radius:8px;box-shadow:0 16px 24px #52180055}.card b{display:block;padding:14px 6px;font-size:20px;letter-spacing:-.05em}
-section{padding:66px 0}h2{font-size:clamp(46px,6.2vw,94px);line-height:1.05}.filters{justify-content:start;flex-wrap:wrap;gap:8px;margin:32px 0}.filters button{padding:12px 22px;border-radius:40px;border:1px solid #ccc}.row{padding:23px 4px;border-top:1px solid #201e1933;text-align:left;width:100%}.row b{font-size:clamp(23px,2.6vw,42px);letter-spacing:-.06em;flex:1}.row span{color:#625f5c}.row em{font-style:normal;font-size:25px}button.row:hover{color:#3855ec}.experience{display:grid;grid-template-columns:1fr 2fr;align-items:start}.experience p,dialog p{line-height:1.6;color:#575552;max-width:54ch}.experience strong{display:block;margin-top:8px}#experience h2{margin-bottom:44px}footer{padding:66px 0 44px;border-top:2px solid}footer>a{font-size:min(12vw,156px);letter-spacing:-.087em;font-weight:750;color:#3855ec}footer div{margin-top:45px;flex-wrap:wrap}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#191919;background:#fffcf6;font:500 16px DM,Arial,sans-serif;letter-spacing:-.025em}a,button{font:inherit;color:inherit;letter-spacing:inherit;text-decoration:none;cursor:pointer;border:none;background:none;padding:0} .row b{font-size:clamp(23px,2.6vw,42px);letter-spacing:-.06em}.experience p,dialog p{line-height:1.6;color:#575552;max-width:54ch}
 dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:#fffcf6;color:inherit}dialog::backdrop{background:#14121ac2}dialog img{width:100%;max-height:53vh;object-fit:contain;border-radius:12px}dialog h3{font-size:44px;line-height:1.08;margin:20px 0}dialog button{float:right;font-size:28px}dialog a{display:inline-block;margin-top:10px}
-@media(max-width:730px){header{padding:20px 0;gap:10px}header>a:first-child{font-size:24px}nav{gap:13px;font-size:14px}.black{padding:10px 14px;font-size:14px}nav a:nth-child(2){display:none}.hero{padding:55px 0 46px}.hero p{max-width:29ch;margin-top:26px}.deck{margin:10px 0 25px;gap:5px}.art{border-radius:12px;aspect-ratio:.88}.card b{font-size:13px;padding:10px 0}.card:nth-child(2){transform:translateY(-9px)}.filters button,.filters button[aria-pressed=true]{padding:9px 13px;font-size:14px}.row{gap:10px;flex-wrap:wrap}.row span{font-size:14px;order:3;width:100%}.experience{grid-template-columns:1fr}.experience span{order:0}section{padding:40px 0}dialog{padding:20px}footer div{gap:15px}}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style><link rel="stylesheet" href="sky.css"></head>
-<body id="top"><div class="sky" aria-hidden="true"></div><header><a href="#top">Shritha<span style="color:#3855ec">.</span></a><nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a></nav><a class="black" href="mailto:shrithagoud26@gmail.com">Let’s talk ↗</a></header>
-<main><div class="hero"><span class="hello">Hey, I’m Shritha!</span>
-<h1><span class="word">Designer</span><br><span class="word second"><i>&amp;</i> Developer</span>
-<svg aria-hidden="true" class="flower" viewBox="0 0 150 150"><g stroke="#191919" stroke-width="3" fill="#ffda3f"><path d="M75 26C94 -11 133 14 115 46C158 41 155 91 122 91C151 125 103 148 90 119C84 161 35 145 45 112C6 135 -10 81 25 75C-8 51 25 14 51 38C44 5 73 -4 75 26Z"/><ellipse cx="75" cy="74" rx="38" ry="37" fill="#fff7e4"/><path d="M56 79Q73 106 94 79" fill="none"/><path stroke-width="6" stroke-linecap="round" d="M66 60v10m18-10v10"/></g></svg>
-<svg class="key" aria-hidden="true" viewBox="0 0 150 130"><g stroke="#181818" stroke-width="3"><rect x="9" y="20" width="132" height="102" rx="21" fill="#181818"/><rect x="8" y="13" width="132" height="103" rx="21" fill="#4760ec"/><rect x="8" y="6" width="132" height="92" rx="21" fill="#9acaff"/><path d="M48 36L29 52L48 68M100 36L119 52L100 68M83 26L65 78" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="8"/></g></svg>
-<svg class="line" aria-hidden="true" viewBox="0 0 420 38"><path d="M6 30Q157 -1 413 14Q199 14 134 33" fill="none" stroke="#ff83ba" stroke-width="8" stroke-linecap="round"/></svg></h1>
-<p>I design interfaces, build web and mobile apps, and make posters along the way.</p></div>
-<div class="deck"></div>
-<section id="work"><h2>Selected work.</h2><div class="filters"></div><div id="list"></div></section>
-<section id="about"><h2>About me.</h2><p style="font-size:clamp(23px,3vw,42px);letter-spacing:-.045em;max-width:44ch">I’m Shritha, a designer and software developer. I like working on the small decisions that shape an experience, from how a worker sees their take-home pay in Kaam to when Pawse suggests a break.</p></section>
-<section id="experience"><h2>Experience.</h2>
+<body id="top"><div class="land">
+<a class="brand" href="#top">SHRITHA✦</a>
+<button class="profile glass" aria-expanded="false"><span class="avatar">S</span><span><small>Designer &amp; developer</small><b>Hi, I’m Shritha!</b></span><span class="bio">I design interfaces, build web and mobile apps, and make posters along the way.</span></button>
+<div class="title">
+<h1>I design<br>&amp; build<br><span>digital</span><br>products.</h1>
+<button class="tag" onclick="jump(2)" data-mark="➤">UI/UX Design</button>
+<button class="tag" onclick="jump(1)" data-mark="&lt;/&gt;">Development</button>
+<button class="tag" onclick="jump(3)" data-mark="✎">Graphic Design</button>
+</div>
+<div class="caption">— From early sketches<br>to working apps.<br><a href="#work" onclick="filter(0)">Explore my work ↓</a></div>
+<div class="pile" aria-label="Featured projects"></div>
+</div>
+<nav aria-label="Portfolio dock">
+<a href="#about" aria-label="About"><i class="person"></i></a>
+<a href="#work" aria-label="Projects" onclick="filter(0)"><i class="camera"></i></a>
+<a href="#experience" aria-label="Experience"><i class="star"></i></a>
+<a href="#contact" aria-label="Contact"><i class="chat"></i></a>
+</nav>
+<div class="eyes" aria-hidden="true"><i></i><i></i></div>
+<main><section id="about"><h2>The person<br>behind the pixels</h2><p style="font-size:clamp(23px,3vw,42px);letter-spacing:-.045em;max-width:44ch">I’m Shritha, a designer and software developer. I like working on the small decisions that shape an experience, from how a worker sees their take-home pay in Kaam to when Pawse suggests a break.</p><a class="pin" href="mailto:shrithagoud26@gmail.com">Start a project ↗</a><div class="notes"><a href="#work" onclick="filter(1)">10<small>Development projects</small></a><a href="#work" onclick="filter(2)">02<small>UI/UX case studies</small></a><a href="#work" onclick="filter(3)">04<small>Graphic design entries</small></a></div></section>
+<section id="work"><h2>Selected work</h2><div class="filters"></div><div class="deck"></div><div id="list"></div></section>
+<section id="experience"><h2>Experience</h2>
 <div class="row experience"><span>Oct 2026 – Dec 2026</span><div><b>Ebin Tech</b><strong>AI Developer Intern</strong></div></div>
 <div class="row experience"><span>Feb 2026 – Present</span><div><b>Sthiram Services LLP</b><strong>Software Developer Intern</strong><p>I build interactive interfaces and internal tools, with a focus on making everyday tasks easier.</p></div></div>
 <div class="row experience"><span>May 2025 – Jun 2025</span><div><b>Internship Studio</b><strong>UI/UX Intern</strong><p>I mapped user flows, sketched wireframes and developed visual systems and high-fidelity screens for product concepts.</p></div></div></section></main>
-<footer><a href="mailto:shrithagoud26@gmail.com">Let’s talk ↗</a><div><a href="mailto:shrithagoud26@gmail.com">shrithagoud26@gmail.com</a><a href="https://github.com/shritha11" target="_blank" rel="noopener">GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
+<footer id="contact"><a href="mailto:shrithagoud26@gmail.com">Let’s talk ↗</a><div><a href="mailto:shrithagoud26@gmail.com">shrithagoud26@gmail.com</a><a href="https://github.com/shritha11" target="_blank" rel="noopener">GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
 <dialog aria-labelledby="title"><button aria-label="Close" onclick="this.parentNode.close()">×</button><article></article></dialog>
 <script>
 const groups=['All','Development','UI/UX','Graphic design']
@@ -55,11 +60,12 @@ function show(i){
  $('dialog').showModal();$('dialog').scrollTop=0
 }
 $('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()}
-$('.deck').innerHTML=projects.slice(0,3).map(([n,,, ,img],i)=>'<button class="card" onclick="show('+i+')"><div class="art"><img alt="" src="'+img+'.webp"></div><b>'+n+' <span>↗</span></b></button>').join('')
+$('.deck').innerHTML=projects.slice(0,3).map(([n,,, ,img],i)=>'<button class="card" onclick="show('+i+')"><div class="dots">● ■ ▲</div><div class="art"><img alt="" src="'+img+'.webp"></div><b>'+n+' <span>↗</span></b></button>').join('')
 function filter(g){
+ $('.deck').hidden=g!==0
  $('.filters').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===g))
  $('#list').innerHTML=projects.map(([n,c,t,,img],i)=>{
- if(g&&c!==g)return ''
+ if((g&&c!==g)||(!g&&i<3))return ''
  const tone=['#ffd7ac','#e5dafa','#c4e5ff','#ffcee7','#d6efcd','#ffe788'][i%6]
  const symbol=['✺','✿','◐','✦','✳','⌁'][i%6]
  const cover=img?'<img loading="lazy" src="'+img+'.webp" alt="">':'<i class="symbol" aria-hidden="true">'+symbol+'</i>'
