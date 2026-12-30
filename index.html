@@ -7,7 +7,38 @@
 dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:#fffcf6;color:inherit}dialog::backdrop{background:#14121ac2}dialog img{width:100%;max-height:53vh;object-fit:contain;border-radius:12px}dialog h3{font-size:44px;line-height:1.08;margin:20px 0}dialog button{float:right;font-size:28px}dialog a{display:inline-block;margin-top:10px}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style><link rel="stylesheet" href="sky.css"></head>
-<body id="top"><div class="land">
+<body id="top">
+<div id="intro" hidden>
+ <div class="word" aria-label="Portfolio">
+  <span class="lead">P<i></i><i></i></span><span>O</span><span>R</span><span>T</span><span>F</span><span class="mark">O<svg viewBox="0 0 100 100" aria-hidden="true">
+   <g stroke="#103e31" stroke-width="4" stroke-linejoin="round">
+    <path fill="#9982ff" d="M3 67 50 40 97 67 50 94Z"/>
+    <path fill="#ff9382" d="M3 50 50 23 97 50 50 77Z"/>
+    <path fill="#dcfa67" d="M3 33 50 6 97 33 50 60Z"/>
+   </g>
+   <path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M50 -10v-20M19 -4 6 -21M81 -4l13 -17M50 110v20M19 104 6 121M81 104l13 17"/>
+  </svg></span><span>L</span><span>I</span><span>O</span>
+ </div>
+ <button type="button">Skip intro ↗</button>
+</div>
+<script>
+{
+ const intro=document.getElementById('intro')
+ if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  intro.hidden=false
+  const escape=e=>{if(e.key==='Escape'||e.key==='Tab') finish()}
+  function finish(){
+   intro.remove()
+   document.removeEventListener('keydown',escape)
+  }
+  document.addEventListener('keydown',escape)
+  intro.querySelector('button').onclick=finish
+  intro.onanimationend=e=>{if(e.animationName==='curtain') finish()}
+  setTimeout(finish,4600)
+ }
+}
+</script>
+<div class="land">
 <a class="brand" href="#top">SHRITHA✦</a>
 <button class="profile glass" aria-expanded="false"><span class="avatar">S</span><span><small>Designer &amp; developer</small><b>Hi, I’m Shritha!</b></span><span class="bio">I design interfaces, build web and mobile apps, and make posters along the way.</span></button>
 <div class="title">
