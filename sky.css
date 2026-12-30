@@ -374,3 +374,30 @@ body dialog a:hover{color:var(--light)}
 .row img{aspect-ratio:2;object-fit:contain;background:#19183f59}
 .row img[src="signkriti.webp"],#services img[src="signkriti.webp"]{object-fit:contain;background:#f9f8f3}
 #services img[src="signkriti.webp"]{aspect-ratio:1}
+
+/* Warm paper surfaces stay with their content as the desktop scrolls. */
+:root{--cream:#fff9ee;--paper-shadow:0 8px 24px #19183f1c,0 3px 5px #19183f12}
+#about{isolation:isolate;color:var(--night);padding-block:170px}
+#about:before{
+ content:"";position:absolute;inset:0;z-index:-1;rotate:0deg;pointer-events:none;
+ background:
+ linear-gradient(90deg,#7761b024 1px,transparent 1px) center/72px 72px,
+ linear-gradient(#7761b024 1px,transparent 1px) center/72px 72px,
+ var(--cream);
+ mask-image:linear-gradient(transparent,#000 132px,#000 calc(100% - 132px),transparent)
+}
+#about h2,#about p{text-shadow:none}
+#about h2:before{content:"✿";position:absolute;left:7%;rotate:-20deg;font-size:6vw;color:var(--rose);text-shadow:2px 3px var(--iris)}
+#about:after{color:var(--violet);text-shadow:none}
+#about .pin{background:var(--iris);color:var(--cream)}
+#about .notes a,.deck .card,#services button:nth-of-type(n){
+ color:var(--night);background:var(--cream);border:1px solid #fff;box-shadow:var(--paper-shadow)
+}
+#about .notes a{background:white;border-color:#19183f12}
+#services button:nth-of-type(2){background:#fff}
+#services button:is(:hover,:focus-visible){background:#fff2e1;box-shadow:0 9px 28px #19183f55}
+#services b{background:var(--iris);border-color:white}
+.deck .card{--clip:var(--violet);box-shadow:0 12px 28px #19183f55}
+.deck .dots{color:var(--violet)}
+#work .filters button[aria-pressed=true],.title .tag:first-of-type{background:var(--cream);color:var(--night)}
+@media(max-width:760px){#about{padding-block:150px}#about:before{background-size:48px 48px}}
