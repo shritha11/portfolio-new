@@ -7,7 +7,7 @@ pile.innerHTML=projects.slice(0,3).map(([name,g,,,img],i)=>
  '<button class="glass" style="--i:'+(i-2)+'"><img alt="" src="'+img+'.webp"><span><small>'+groups[g]+'</small><b>'+name+'</b><small>View project</small></span><strong>↗</strong></button>').join('')
 pile.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
  if(matchMedia('(hover:none)').matches&&!pile.classList.contains('open')){pile.classList.add('open');return}
- show(i)
+ filter(0);show(i)
 })
 profile.onclick=()=>profile.setAttribute('aria-expanded',profile.getAttribute('aria-expanded')!=='true')
 document.addEventListener('pointerdown',e=>{
@@ -54,10 +54,10 @@ addEventListener('pointermove',e=>{
 
 // One thought per visit, after the visitor has settled into a section.
 const thoughts=new Map([
- [$('.land'),'okay, the view kinda eats ✦'],
+ [$('.land'),'okay, the view kinda eats'],
  [$('#about'),'we’re in the lore now'],
- [$("#toolbox"),"try searching for AI ✦"],
- [$("#services"),"pick a side quest ✦"],
+ [$("#toolbox"),"try searching for AI"],
+ [$("#services"),"pick a side quest"],
  [$('#work'),'ooh, which one caught your eye?'],
  [$('#experience'),'the character development arc'],
  [$('#contact'),'so… are we drafting that email?']
@@ -106,7 +106,7 @@ dock.addEventListener('pointerenter',()=>hint=setTimeout(()=>say('tiny dock, big
 dock.addEventListener('pointerleave',()=>clearTimeout(hint))
 $('.filters').addEventListener('click',e=>{
  const i=[...$('.filters').children].indexOf(e.target)
- if(i>=0)say(['the whole collection ✦','it runs on my machine :)','let’s zoom in on the details','poster era unlocked'][i])
+ if(i>=0)say(['the whole collection','it runs on my machine :)','let’s zoom in on the details','poster era unlocked'][i])
 })
 $('footer a[href="#top"]').addEventListener('click',()=>setTimeout(()=>{if(scrollY<10)say('round two? i’m in.')},1600))
 const skills=$('#skills'),searchBox=$('#skills input'),apps=$('#apps'),detail=$('#detail')
@@ -121,7 +121,7 @@ const toolkit=[
  ['Dart','dart','Application logic for Flutter'],
  ['Node JS','nodejs','Server-side JavaScript'],
  ['Express JS','express','API routes and middleware'],
- ['LLMs','✦','Large language models for AI applications'],
+ ['LLMs','Aa','Large language models for AI applications'],
  ['RAG','⌕','Retrieval-augmented generation'],
  ['LangGraph','⎇','Graph-based AI workflows'],
  ['LangChain','⛓','Connecting language models and tools'],
@@ -267,7 +267,7 @@ for(let i=0;i<18;i++){
 }
 const kitten=$('#kitten')
 kitten.onclick=()=>{
- kitten.querySelector('span').textContent='purr.exe ♥'
+ kitten.querySelector('span').textContent='purrr…';playCat.hidden=false
  if(reduced.matches)return
  kitten.animate([{transform:'scale(1)'},{transform:'scale(1.08,.94)'},{transform:'scale(.97,1.08)'},{transform:'none'}],{duration:500})
  for(let i=-1;i<=1;i++){
@@ -300,3 +300,143 @@ const entrances=new IntersectionObserver(entries=>{
  }
 },{rootMargin:'0px 0px -6% 0px'})
 document.querySelectorAll('.story,#kitten,.notes,#apps,.folders,.deck,.experience,section>h2,.flight,#contact>a').forEach(el=>entrances.observe(el))
+
+// Draw on a temporary transparent layer over any section.
+const sketch=$('#sketch'),pens=$('#pens'),draw=$('#draw')
+const brushes=[...pens.children].slice(0,3)
+let stroke=null
+function setDrawing(on){
+ document.body.classList.toggle('drawing',on)
+ draw.setAttribute('aria-pressed',on)
+ pens.hidden=!on
+ stroke=null
+}
+draw.onclick=()=>setDrawing(pens.hidden)
+brushes.forEach(b=>b.onclick=()=>brushes.forEach(c=>c.setAttribute('aria-pressed',c===b)))
+function undoStroke(){sketch.lastElementChild?.remove()}
+pens.children[3].onclick=undoStroke
+pens.children[4].onclick=()=>sketch.replaceChildren()
+pens.children[5].onclick=()=>setDrawing(false)
+sketch.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ sketch.setPointerCapture(e.pointerId)
+ stroke=document.createElementNS(sketch.namespaceURI,'polyline')
+ stroke.setAttribute('fill','none')
+ stroke.setAttribute('stroke',getComputedStyle($('#pens [aria-pressed=true]')).backgroundColor)
+ stroke.setAttribute('stroke-width','4')
+ stroke.setAttribute('stroke-linejoin','round')
+ stroke.setAttribute('stroke-linecap','round')
+ sketch.append(stroke)
+ sketch.onpointermove(e)
+}
+sketch.onpointermove=e=>{
+ if(!stroke||!e.isPrimary)return
+ const point=sketch.createSVGPoint();point.x=e.clientX;point.y=e.clientY;stroke.points.appendItem(point)
+}
+sketch.onlostpointercapture=()=>stroke=null
+addEventListener('keydown',e=>{
+ if(pens.hidden)return
+ if(e.key==='Escape')setDrawing(false)
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undoStroke()}
+})
+// Keep notes inside the paper area. A tap still follows the project link.
+const notes=[...document.querySelectorAll('.notes a')]
+let layer=1
+notes.forEach(note=>{
+ let start,dragged=false
+ note.draggable=false
+ note.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  dragged=false
+  const r=note.getBoundingClientRect(),area=$('.notes').getBoundingClientRect()
+  start={x:e.clientX,y:e.clientY,r,area,left:parseFloat(note.style.getPropertyValue('--x'))||0,top:parseFloat(note.style.getPropertyValue('--y'))||0}
+  note.setPointerCapture(e.pointerId)
+ }
+ note.onpointermove=e=>{
+  if(!start||!e.isPrimary)return
+  const dx=e.clientX-start.x,dy=e.clientY-start.y
+  if(!dragged&&Math.hypot(dx,dy)<6)return
+  if(!dragged)note.style.zIndex=++layer
+  dragged=true
+  note.classList.add('held')
+  const {r,area,left,top}=start
+  note.style.setProperty('--x',left+Math.max(10-r.left,Math.min(innerWidth-r.right-10,dx))+'px')
+  note.style.setProperty('--y',top+Math.max(area.top-r.top-12,Math.min(area.bottom-r.bottom+65,dy))+'px')
+ }
+ note.onlostpointercapture=()=>{start=null;note.classList.remove('held')}
+ note.addEventListener('click',e=>{
+  if(dragged&&e.detail){e.stopImmediatePropagation();e.preventDefault()}
+ },true)
+})
+function tidy(){
+ notes.forEach(note=>{
+  const from=getComputedStyle(note).translate
+  note.removeAttribute('style')
+  if(!reduced.matches)note.animate([{translate:from},{translate:'0px 0px'}],{duration:440,easing:'cubic-bezier(.2,.8,.3,1.18)'})
+ })
+}
+$('#tidy').onclick=tidy
+addEventListener('resize',tidy)
+
+// Quick Look follows the selected category.
+function projectOrder(){
+ return projects.map((_,i)=>i).filter(i=>!category||projects[i][1]===category)
+}
+function stepProject(dir){
+ const ids=projectOrder()
+ show(ids[(ids.indexOf(currentProject)+dir+ids.length)%ids.length])
+ if(!reduced.matches)$('article').animate([{opacity:.1,translate:dir*28+'px 0'},{opacity:1,translate:'0 0'}],{duration:240})
+}
+$('.pager button').onclick=()=>stepProject(-1)
+$('.pager button:last-child').onclick=()=>stepProject(1)
+$('dialog').onkeydown=e=>{
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();stepProject(e.key==='ArrowRight'?1:-1)}
+}
+let swipe
+$('article').ontouchstart=e=>swipe=e.touches[0]
+$('article').ontouchend=e=>{
+ if(!swipe)return
+ const dx=e.changedTouches[0].clientX-swipe.clientX,dy=e.changedTouches[0].clientY-swipe.clientY
+ if(Math.abs(dx)>Math.max(55,Math.abs(dy)*1.5))stepProject(dx<0?1:-1)
+ swipe=null
+}
+
+// A tiny game unlocked by petting the laptop cat.
+const playCat=$('#playCat'),game=document.createElement('dialog')
+game.id='catchGame'
+game.setAttribute('aria-label','Catch five fish')
+game.innerHTML='<button aria-label="Close game">×</button><strong>Catch five fish</strong><output aria-live="polite"></output><div class="pond"><button aria-label="Catch fish"><svg viewBox="0 0 80 54" fill="#f3c0db" stroke="#19183f" stroke-width="3" stroke-linejoin="round"><path d="M22 27L4 10V44L22 27Q50 -11 77 27Q50 65 22 27Z"/><circle fill="#19183f" cx="59" cy="24" r="2"/><path d="M48 13Q36 27 48 41" fill="none"/></svg></button></div><button class="again" hidden>Play again</button>'
+document.body.append(game)
+const fish=$('.pond button'),score=$('#catchGame output')
+let catches,started
+function floatFish(){
+ fish.getAnimations().forEach(a=>a.cancel())
+ fish.style.left=[8,64,20,69,35][catches]+'%'
+ fish.style.top=[36,10,62,56,16][catches]+'%'
+ fish.style.scale=catches%2?'-1 1':'1'
+ if(!reduced.matches)fish.animate([{translate:'0 -12px'},{translate:'10px 12px'}],{duration:950-catches*115,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})
+}
+function newGame(){
+ catches=0
+ started=performance.now()
+ score.textContent='0 / 5'
+ $('.again').hidden=true
+ fish.hidden=false
+ floatFish()
+ fish.focus()
+}
+playCat.onclick=()=>{game.showModal();newGame()}
+$('#catchGame button').onclick=()=>game.close()
+$('.again').onclick=newGame
+fish.onclick=()=>{
+ catches++
+ score.textContent=catches+' / 5'
+ if(catches<5)return floatFish()
+ fish.hidden=true
+ const seconds=((performance.now()-started)/1000).toFixed(1)
+ score.textContent='5 / 5 in '+seconds+'s'
+ $('.again').hidden=false
+ $('.again').focus()
+ kitten.querySelector('span').textContent='well fed ♥'
+}
+game.onclose=()=>fish.getAnimations().forEach(a=>a.cancel())

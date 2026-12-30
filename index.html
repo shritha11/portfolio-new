@@ -10,12 +10,15 @@ dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:
 <body id="top">
 <div class="universe" aria-hidden="true"><div></div><div></div><div></div></div>
 <header id="system">
-<details><summary><strong>✦ Shritha</strong> <span id="locationName">Desktop</span> ⌄</summary>
+<details><summary><strong>Shritha</strong> <span id="locationName">Desktop</span> ⌄</summary>
 <div><a href="#top">Desktop</a><a href="#about">About</a><a href="#toolbox">Skills</a><a href="#services">Services</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
 </details>
+<button id="draw" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 21l1-6L17 2q2-1 5 5L9 20Z M14 5l5 5"/></svg> Draw</button>
 <button aria-label="Search skills" title="Search skills (⌘ K)" onclick="openPad()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
 <time></time>
 </header>
+<svg id="sketch" aria-hidden="true" width="100%" height="100%"></svg>
+<div id="pens" hidden><button aria-label="Cream" aria-pressed="true"></button><button aria-label="Pink"></button><button aria-label="Ink"></button><button aria-label="Undo stroke">Undo</button><button>Clear</button><button>Done</button></div>
 <div id="intro" hidden>
  <div class="word" aria-label="Portfolio">
   <span class="lead">P<i></i><i></i></span><span>O</span><span class="rival">R</span><span class="rival">T</span><span>F</span><span class="mark">O<svg viewBox="0 0 100 100" aria-hidden="true">
@@ -47,10 +50,10 @@ dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:
 }
 </script>
 <div class="land"><div class="breeze" aria-hidden="true"></div>
-<a class="brand" href="#top">SHRITHA✦</a>
+<a class="brand" href="#top">SHRITHA</a>
 <button class="profile glass" aria-expanded="false"><span class="avatar">S</span><span><small>Designer &amp; developer</small><b>Hi, I’m Shritha!</b></span><span class="bio">I design interfaces, build web and mobile apps, and make posters along the way.</span></button>
 <div class="title">
-<h1>I design<br>&amp; build<br><span>digital</span><br>products.</h1><svg class="ink" viewBox="0 0 500 50" aria-hidden="true"><path d="M5 34Q211 -4 489 15Q332 19 204 42" pathLength="1" fill="none" stroke="#f3c0db" stroke-linecap="round" stroke-width="7"/></svg>
+<h1>I design<br>&amp; build<br><span>digital</span><br>products.</h1>
 <button class="tag" onclick="jump(2)" data-mark="➤">UI/UX Design</button>
 <button class="tag" onclick="jump(1)" data-mark="&lt;/&gt;">Development</button>
 <button class="tag" onclick="jump(3)" data-mark="✎">Graphic Design</button>
@@ -81,12 +84,12 @@ dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:
 </g>
 <path d="M64 170H270L245 280H88Z" fill="#b68ad9"/>
 <path d="M65 170h207l-20 110H85Z" fill="#dfccfa"/>
-<path d="M162 203q0 22 21 23-21 1-21 22-1-21-22-22 21-1 22-23" fill="#fff9ee" stroke="none"/>
+<path d="M149 214l-15 12 15 12m28-24 15 12-15 12m-10-31-9 38" stroke="#393078" stroke-width="6" stroke-linecap="round"/>
 <rect x="75" y="275" width="235" height="13" rx="6" fill="#fff9ee"/>
 <path d="M282 241q38-5 29 31h-47q-2-23 18-31" fill="#292652"/>
-<path d="M40 69q0 31 28 31-28 0-28 31 0-31-28-31 28 0 28-31Z" fill="#F3C0DB" stroke-width="3"/>
+
 </g></svg><span>pet me ↗</span></button>
-<div class="story"><h2>The person<br>behind the pixels</h2><p style="font-size:clamp(23px,3vw,42px);letter-spacing:-.045em;max-width:44ch">I’m Shritha, a designer and software developer. I like working on the small decisions that shape an experience, from how a worker sees their take-home pay in Kaam to when Pawse suggests a break.</p><a class="pin" href="mailto:shrithagoud26@gmail.com">Start a project ↗</a></div></div><div class="notes"><a href="#work" onclick="filter(1)">10<small>Development projects</small></a><a href="#work" onclick="filter(2)">02<small>UI/UX case studies</small></a><a href="#work" onclick="filter(3)">04<small>Graphic design entries</small></a></div></section>
+<div class="story"><button hidden id="playCat">Play catch with me →</button><h2>The person<br>behind the pixels</h2><p style="font-size:clamp(23px,3vw,42px);letter-spacing:-.045em;max-width:44ch">I’m Shritha, a designer and software developer. I like working on the small decisions that shape an experience, from how a worker sees their take-home pay in Kaam to when Pawse suggests a break.</p><a class="pin" href="mailto:shrithagoud26@gmail.com">Start a project ↗</a></div></div><div class="desktools"><span>Drag the notes or click to explore</span><button id="tidy">Tidy up</button></div><div class="notes"><a href="#work" onclick="filter(1)">10<small>Development projects</small></a><a href="#work" onclick="filter(2)">02<small>UI/UX case studies</small></a><a href="#work" onclick="filter(3)">04<small>Graphic design entries</small></a></div></section>
 <section id="toolbox">
 <h2>Explore my skills</h2>
 <div class="desktop">
@@ -104,7 +107,7 @@ dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:
 </div></div>
 </section>
 <section id="services">
-<h2><span>✦ Services</span>Where I<br>can help you</h2>
+<h2><span>Services</span>Where I<br>can help you</h2>
 <div class="folders"><button onclick="jump(1)"><span class="sheets"><img src="cinehub.webp" alt=""></span><span class="flap"><b>&lt;/&gt;</b><strong>Development</strong><small>Web & mobile apps ↗</small></span></button><button onclick="jump(2)"><span class="sheets"><img src="pawse.webp" alt=""></span><span class="flap"><b>➤</b><strong>UI/UX Design</strong><small>Flows & prototypes ↗</small></span></button><button onclick="jump(3)"><span class="sheets"><img src="signkriti.webp" alt=""></span><span class="flap"><b>✎</b><strong>Graphic Design</strong><small>Posters & identities ↗</small></span></button></div></section>
 <section id="work"><h2>Selected work</h2><div class="filters"></div><div class="deck"></div><div id="list"></div></section>
 <section id="experience"><h2>Experience</h2>
@@ -112,7 +115,7 @@ dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:
 <div class="row experience"><span>Feb 2026 – Present</span><div><b>Sthiram Services LLP</b><strong>Software Developer Intern</strong><p>I build interactive interfaces and internal tools, with a focus on making everyday tasks easier.</p></div></div>
 <div class="row experience"><span>May 2025 – Jun 2025</span><div><b>Internship Studio</b><strong>UI/UX Intern</strong><p>I mapped user flows, sketched wireframes and developed visual systems and high-fidelity screens for product concepts.</p></div></div></section></main>
 <footer id="contact"><svg class="flight" viewBox="0 0 600 160" aria-hidden="true"><path d="M2 140C240 119 390 -12 309 28S272 216 565 28" stroke="#fff9ee" stroke-width="3" stroke-dasharray="9 8" fill="none"/><path class="plane" d="M515 26L592 8 555 75 549 43Z M549 43L592 8" fill="#f3c0db" stroke="#19183f" stroke-width="3"/></svg><a href="mailto:shrithagoud26@gmail.com">Let’s talk ↗</a><div><a href="mailto:shrithagoud26@gmail.com">shrithagoud26@gmail.com</a><a href="https://github.com/shritha11" target="_blank" rel="noopener">GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
-<dialog aria-labelledby="title"><button aria-label="Close" onclick="this.parentNode.close()">×</button><article></article></dialog>
+<dialog aria-labelledby="title"><button aria-label="Close" onclick="this.parentNode.close()">×</button><div class="pager"><button aria-label="Previous project">←</button><output></output><button aria-label="Next project">→</button></div><article aria-live="polite"></article></dialog>
 <script>
 const groups=['All','Development','UI/UX','Graphic design']
 const projects=[
@@ -133,7 +136,11 @@ const projects=[
 ['Let Them Feel, Let Them Speak',3,'Awareness poster','For Magic Youth’s men’s mental health event, I split a silhouette between dark and light blue to contrast the pressure to stay silent with the invitation to ask for help.'],
 ['Signkriti identity',3,'Logo design','A signing hand, raised dots and a pulse line form a green and saffron S for Signkriti.','signkriti']]
 const $=s=>document.querySelector(s)
+let currentProject=0,category=0
 function show(i){
+ currentProject=i
+ const items=projectOrder()
+ $('.pager output').textContent=(items.indexOf(i)+1)+' / '+items.length
  const [name,g,detail,desc,img,url]=projects[i]
  $('article').innerHTML=groups[g]+' / '+detail+'<h3 id="title">'+name+'</h3>'+(img?'<img src="'+img+'.webp" alt="'+name+'">':'')+'<p>'+desc+'</p>'+(url?'<a class="black" target="_blank" rel="noopener" href="https://'+url+'.vercel.app">Open preview ↗</a>':'')
  $('dialog').showModal();$('dialog').scrollTop=0
@@ -141,12 +148,13 @@ function show(i){
 $('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()}
 $('.deck').innerHTML=projects.slice(0,3).map(([n,,, ,img],i)=>'<button class="card" onclick="show('+i+')"><div class="dots">● ■ ▲</div><div class="art"><img alt="" src="'+img+'.webp"></div><b>'+n+' <span>↗</span></b></button>').join('')
 function filter(g){
+ category=g
  $('.deck').hidden=g!==0
  $('.filters').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===g))
  $('#list').innerHTML=projects.map(([n,c,t,,img],i)=>{
  if((g&&c!==g)||(!g&&i<3))return ''
  const tone=['#ffcfe3','#e5dafa','#c4e5ff','#ffcee7','#d3ceff','#ffc4d3'][i%6]
- const symbol=['✺','✿','◐','✦','✳','⌁'][i%6]
+ const symbol=n.split(' ').slice(0,2).map(word=>word[0]).join('')
  const cover=img?'<img loading="lazy" src="'+img+'.webp" alt="">':'<i class="symbol" aria-hidden="true">'+symbol+'</i>'
  return '<button class="row" style="--tone:'+tone+';animation-delay:'+Math.min(i,5)*.04+'s" onclick="show('+i+')">'+cover+'<b>'+n+'</b><span>'+t+'</span><em>↗</em></button>'
 }).join('')
