@@ -42,12 +42,57 @@ function follow(){
  eyes.style.transform='translate3d('+x+'px,'+y+'px,0)'
  eyes.style.setProperty('--dx',gazeX+'px')
  eyes.style.setProperty('--dy',gazeY+'px')
+ if(bubble.classList.contains("visible"))placeThought()
  frame=d>1?requestAnimationFrame(follow):0
 }
-follow()
 addEventListener('pointermove',e=>{
  if(e.pointerType!=='mouse'||reduced.matches)return
  tx=Math.max(4,Math.min(innerWidth-62,e.clientX+25))
  ty=Math.max(4,Math.min(innerHeight-42,e.clientY-48))
  if(!frame)frame=requestAnimationFrame(follow)
 })
+
+// One thought per visit, after the visitor has settled into a section.
+const thoughts=new Map([
+ [$('.land'),'okay, the view kinda eats ✦'],
+ [$('#about'),'we’re in the lore now'],
+ [$('#work'),'ooh, which one caught your eye?'],
+ [$('#experience'),'the character development arc'],
+ [$('#contact'),'so… are we drafting that email?']
+])
+const bubble=document.createElement('output')
+eyes.append(bubble)
+function placeThought(){
+ const width=bubble.offsetWidth
+ bubble.style.setProperty('--offset',Math.max(10-x,Math.min(28-width/2,innerWidth-x-width-10))+'px')
+ bubble.classList.toggle('low',y<74)
+}
+let section,waitTimer,hideTimer
+function watchSection(){
+ const next=document.hidden||$('dialog[open]')||$('#intro:not([hidden])')||!eyes.offsetWidth?null:
+ [...thoughts.keys()].find(el=>{
+  const rect=el.getBoundingClientRect()
+  return rect.top<=innerHeight*.5&&rect.bottom>innerHeight*.5
+ })
+ if(section===next)return
+ section=next
+ clearTimeout(waitTimer)
+ clearTimeout(hideTimer)
+ bubble.classList.remove('visible')
+ if(next)waitTimer=setTimeout(()=>{
+  bubble.textContent=thoughts.get(next)
+  placeThought()
+  bubble.classList.add('visible')
+  hideTimer=setTimeout(()=>bubble.classList.remove('visible'),4200)
+ },12000)
+}
+addEventListener('scroll',watchSection,{passive:true})
+addEventListener('resize',watchSection)
+document.addEventListener('visibilitychange',watchSection)
+new MutationObserver(watchSection).observe(document.body,{childList:true,attributes:true,attributeFilter:['open'],subtree:true})
+watchSection()
+follow()
+const [month,day]=dock.querySelectorAll('text')
+const today=new Date()
+month.textContent=today.toLocaleString('en-US',{month:'short'}).toUpperCase()
+day.textContent=today.getDate()
