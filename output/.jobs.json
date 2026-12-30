@@ -1,0 +1,97 @@
+[
+  {
+    "id": "1798627725869-q2m76",
+    "url": "https://creatiie.framer.website/",
+    "outputName": "creatiie.framer.website",
+    "status": "done",
+    "outputDir": "/Users/shritha/portfolio-new/output/creatiie.framer.website",
+    "previewUrl": "http://127.0.0.1:7000",
+    "events": [
+      {
+        "kind": "phase",
+        "message": "Starting export for https://creatiie.framer.website/"
+      },
+      {
+        "kind": "phase",
+        "message": "Starting extraction"
+      },
+      {
+        "kind": "phase",
+        "message": "Reading robots.txt"
+      },
+      {
+        "kind": "phase",
+        "message": "Discovering sitemaps"
+      },
+      {
+        "kind": "phase",
+        "message": "Launching stealth browser"
+      },
+      {
+        "kind": "phase",
+        "message": "Crawling pages"
+      },
+      {
+        "kind": "page",
+        "message": "Crawling: https://creatiie.framer.website/"
+      },
+      {
+        "kind": "page",
+        "message": "Crawling: https://creatiie.framer.website/design-system-new"
+      },
+      {
+        "kind": "phase",
+        "message": "Rewriting asset URLs"
+      },
+      {
+        "kind": "phase",
+        "message": "Scanning JS module dependencies"
+      },
+      {
+        "kind": "info",
+        "message": "Crawl complete: 2 page(s) captured"
+      },
+      {
+        "kind": "phase",
+        "message": "Minifying CSS"
+      },
+      {
+        "kind": "phase",
+        "message": "Compiling static HTML"
+      },
+      {
+        "kind": "phase",
+        "message": "Compiling static HTML pages"
+      },
+      {
+        "kind": "page",
+        "message": "Generated index.html"
+      },
+      {
+        "kind": "page",
+        "message": "Generated design-system-new.html"
+      },
+      {
+        "kind": "phase",
+        "message": "Assembling static project"
+      },
+      {
+        "kind": "phase",
+        "message": "Finalizing static HTML project"
+      },
+      {
+        "kind": "info",
+        "message": "Export quality: 2 page(s), 60 mapped asset(s), 0 missing local file/reference(s), 42 external resource(s). See export-report.json."
+      },
+      {
+        "kind": "info",
+        "message": "Exported 2 page(s)"
+      },
+      {
+        "kind": "done",
+        "message": "Clone complete! Preview running at http://127.0.0.1:7000",
+        "previewUrl": "http://127.0.0.1:7000"
+      }
+    ]
+  }
+]

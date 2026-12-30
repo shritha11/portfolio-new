@@ -1,0 +1,5 @@
+
+@font-face{font-family:DM;src:url(dm.woff2);font-weight:100 1000;font-display:swap}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#191919;background:#19183F;font:500 16px DM,Arial,sans-serif;letter-spacing:-.025em}a,button{font:inherit;color:inherit;letter-spacing:inherit;text-decoration:none;cursor:pointer;border:none;background:none;padding:0} .row b{font-size:clamp(23px,2.6vw,42px);letter-spacing:-.06em}.experience p,dialog p{line-height:1.6;color:#575552;max-width:54ch}
+dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:#19183F;color:inherit}dialog::backdrop{background:#14121ac2}dialog img{width:100%;max-height:53vh;object-fit:contain;border-radius:12px}dialog h3{font-size:44px;line-height:1.08;margin:20px 0}dialog button{float:right;font-size:28px}dialog a{display:inline-block;margin-top:10px}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

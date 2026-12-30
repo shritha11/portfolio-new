@@ -13,22 +13,20 @@ dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:
 <details><summary><strong>Shritha</strong> <span id="locationName">Desktop</span> ⌄</summary>
 <div><a href="#top">Desktop</a><a href="#about">About</a><a href="#toolbox">Skills</a><a href="#services">Services</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
 </details>
-<button id="draw" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 21l1-6L17 2q2-1 5 5L9 20Z M14 5l5 5"/></svg> Draw</button>
-<button aria-label="Search skills" title="Search skills (⌘ K)" onclick="openPad()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
 <time></time>
 </header>
 <svg id="sketch" aria-hidden="true" width="100%" height="100%"></svg>
 <div id="pens" hidden><button aria-label="Cream" aria-pressed="true"></button><button aria-label="Pink"></button><button aria-label="Ink"></button><button aria-label="Undo stroke">Undo</button><button>Clear</button><button>Done</button></div>
 <div id="intro" hidden>
- <div class="word" aria-label="Portfolio">
-  <span class="lead">P<i></i><i></i></span><span>O</span><span class="rival">R</span><span class="rival">T</span><span>F</span><span class="mark">O<svg viewBox="0 0 100 100" aria-hidden="true">
+ <div class="word" aria-label="Shritha">
+  <span class="lead">S<i></i><i></i></span><span>H</span><span>R</span><span>I</span><span>T</span><span>H</span><span class="mark">A<svg viewBox="0 0 100 100" aria-hidden="true">
    <g stroke="#19183F" stroke-width="4" stroke-linejoin="round">
     <path fill="#7761B0" d="M3 67 50 40 97 67 50 94Z"/>
     <path fill="#B68AD9" d="M3 50 50 23 97 50 50 77Z"/>
     <path fill="#F3C0DB" d="M3 33 50 6 97 33 50 60Z"/>
    </g>
    <path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M50 -10v-20M19 -4 6 -21M81 -4l13 -17M50 110v20M19 104 6 121M81 104l13 17"/>
-  </svg></span><span>L</span><span>I</span><span class="runner">O</span>
+  </svg></span>
  </div>
  <button type="button">Skip intro ↗</button>
 </div>
@@ -45,7 +43,7 @@ dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:
   document.addEventListener('keydown',escape)
   intro.querySelector('button').onclick=finish
   intro.onanimationend=e=>{if(e.animationName==='curtain') finish()}
-  setTimeout(finish,8100)
+  setTimeout(finish,7100)
  }
 }
 </script>
@@ -125,30 +123,81 @@ dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:
 <script>
 const groups=['All','Development','UI/UX','Graphic design']
 const projects=[
-['PJ Jewellery',1,'Bridal storefront','A scroll-driven necklace introduces the collection. I built the React storefront so visitors can shop by occasion, explore a complete bridal look and request a consultation.','pj','jewellery-ecom-black'],
-['Pawse',2,'Digital wellbeing','How do you interrupt a scrolling habit without locking someone out? I interviewed users and compared four wellness apps. Those insights shaped a gentle check-in, a choice of voice or text journaling and a dashboard for tracking moods over time.','pawse'],
-['CineHub',1,'Movie discovery','A shared watchlist helps friends decide what to watch. I built a movie discovery platform with personalized recommendations and social viewing features.','cinehub'],
-['Kaam',2,'Gig work','I traced how a booking fee reaches a worker and audited the Urban Company partner experience. My design shows take-home pay after a flat ₹30 fee, lets workers carry their skill badges between jobs and gives senior workers a role in dispute review.','kaam'],
-['Poster & UI collection',3,'Event posters and screens','TechXcelerate and Fit India Ride posters sit alongside mobile designs for travel and digital wellbeing.','extraa'],
-['Inovic Power Solutions',1,'Industrial website','Buyers can explore switchgear, upload technical drawings and track a request by email without creating an account.','inovic','inovic-website'],
-['Inovic ERP',1,'Operations software','An internal system for managing industrial operations at Inovic Power Solutions, built with React, TypeScript, Express and PostgreSQL.','erp'],
-['RK Enterprises',1,'Professional audio','A website for a Hyderabad supplier of professional audio equipment.','rk','rk-enterprises-mu'],
-['KitchenBots',1,'Commercial kitchens','A product website for commercial barbecue grills and kitchen equipment.',null,'kitchen-bots'],
-['Eunoia',1,'Study companion','Students upload course materials and ask questions about their own notes. I paired a Flutter mobile interface with a Python and FastAPI backend.'],
-['AgentIQ',1,'AI creation tools','A conversational brief turns into a React website and an investor pitch deck. Specialized AI agents work on different parts of the same business idea.','agentiq','agentiq-psi'],
-['SignKriti',1,'Accessible communication','An Android app for learning and recognizing Indian Sign Language. Our team trained a model on 958 video sequences to recognize 50 individual signs on device.'],
-['ShopHub',1,'E-commerce','A React and Firebase storefront with product search, saved items, a persistent cart and simulated checkout.','shophub'],
-['Dr C Dental Clinic',3,'Campaign poster','“This too shall pass… But your toothache shouldn’t.” A warm portrait and a bold yellow headline lead into a reminder to seek dental care.'],
-['Let Them Feel, Let Them Speak',3,'Awareness poster','For Magic Youth’s men’s mental health event, I split a silhouette between dark and light blue to contrast the pressure to stay silent with the invitation to ask for help.'],
-['Signkriti identity',3,'Logo design','A signing hand, raised dots and a pulse line form a green and saffron S for Signkriti.','signkriti']]
+['PJ Jewellery',1,'Bridal storefront','A scroll-driven necklace introduces the collection. I built the React storefront so visitors can shop by occasion, explore a complete bridal look and request a consultation. The project covered the full flow — from browsing individual pieces to assembling a complete bridal set and booking a consultation call.',
+ 'pj','jewellery-ecom-black',
+ 'A luxury jewellery and bridal boutique storefront built with React 19, Vite, React Router, Framer Motion and GSAP. Two product verticals — Fine/Bridal Jewellery and Boutique Apparel — share an animated splash, a scroll-driven necklace intro, editorial "complete the look" pages, cart and wishlist drawers, and an enquiry-based checkout flow.',
+ ['Hero section with the scroll-driven necklace intro','Shop by occasion — collections laid out as browsable cards','Full bridal look view showing matching pieces together','Consultation request flow with date picker and form']],
+['Pawse',2,'Digital wellbeing','How do you interrupt a scrolling habit without locking someone out? I interviewed users and compared four wellness apps. Those insights shaped a gentle check-in, a choice of voice or text journaling and a dashboard for tracking moods over time.',
+ 'pawse',null,
+ 'A calming wellness app that interrupts mindless scrolling with gentle prompts instead of harshly blocking social apps. Research included competitive analysis (Reflectly, Jour, Daylio, Forest), user interviews, a persona and an empathy map. I designed the information architecture, wireframes, visual style and key screens for journaling, mood tracking, mindful breaks and a personal wellness dashboard.',
+ ['Check-in screen with the single-question prompt','Voice and text journaling options','Mood dashboard with weekly trends','Onboarding flow explaining the gentle-nudge approach']],
+['CineHub',1,'Movie discovery','A shared watchlist helps friends decide what to watch. I built a movie discovery platform with personalized recommendations and social viewing features.',
+ 'cinehub',null,
+ 'An AI-powered movie discovery and social watching platform built with React, Node.js, Express and Firebase. TMDB powers discovery, Google Gemini recommends films by mood and chats as a movie companion, and Watch Together rooms sync playback with live chat. Viewing-statistics dashboards visualise habits with Recharts.',
+ ['Home screen with personalized recommendations','Shared watchlist with group voting','Movie detail page with cast and trailers','Social viewing features — queue and pick nights']],
+['Kaam',2,'Gig work','I traced how a booking fee reaches a worker and audited the Urban Company partner experience. My design shows take-home pay after a flat ₹30 fee, lets workers carry their skill badges between jobs and gives senior workers a role in dispute review.',
+ 'kaam',null,
+ 'A dignity-first mobile app concept for India\u2019s blue-collar workers, built around a flat ₹30 fee, transparent earnings and worker-owned reputation. I broke down where a worker\u2019s booking money goes, audited the Urban Company partner app for dark patterns, and designed multilingual icon-led onboarding, an earnings dashboard, portable skill badges and a dispute process reviewed by senior workers.',
+ ['Take-home pay view after the flat fee','Skill badges that travel between jobs','Dispute review flow for senior workers','Partner onboarding and audit trail']],
+['Poster & UI collection',3,'Event posters and screens','TechXcelerate and Fit India Ride posters sit alongside mobile designs for travel and digital wellbeing.',
+ 'extraa',null,
+ 'A collection of event posters and product screens made across college fests and side projects — TechXcelerate and Fit India Ride posters, plus mobile interfaces for travel and digital wellbeing apps.',
+ ['TechXcelerate event poster','Fit India Ride campaign poster','Travel app screen design','Digital wellbeing app screen']],
+['Inovic Power Solutions',1,'Industrial website','Buyers can explore switchgear, upload technical drawings and track a request by email without creating an account.',
+ 'inovic','inovic-website',
+ 'A B2B industrial switchgear website and guest order portal for an electrical panel manufacturer in Hyderabad. Buyers complete a guided conversational order request — powered by Groq NLU with deterministic validation — upload technical drawings, and track orders via email OTP. The Express backend runs on Cloudflare Workers with Neon PostgreSQL and Hyperdrive, deployed on Vercel.',
+ ['Homepage with product catalog entry','Switchgear category pages with specs','Technical drawing upload form','Email-based request tracking']],
+['Inovic ERP',1,'Operations software','An internal system for managing industrial operations at Inovic Power Solutions, built with React, TypeScript, Express and PostgreSQL.',
+ 'erp',null,
+ 'A full-stack ERP for Inovic Power Solutions built with React, TypeScript, Vite, Tailwind, Express and PostgreSQL. Thirteen modules cover CRM, products and BOM, inventory, procurement, manufacturing, quality, projects, dispatch, finance and HR — with 6-role RBAC, website order sync, idempotent imports, immutable audit trails and standardised A4 printing.',
+ ['Dashboard with orders and inventory overview','Production tracking board','Inventory management screens','Role-based views for different teams']],
+['RK Enterprises',1,'Professional audio','A website for a Hyderabad supplier of professional audio equipment.',
+ 'rk','rk-enterprises-mu',
+ 'A website for RK Enterprises, a Hyderabad supplier of professional audio equipment. The site presents the product range clearly and makes it easy for venues and integrators to enquire about bulk orders.',
+ ['Homepage with brand and product range','Product catalog with categories','Enquiry form for bulk orders','About and contact pages']],
+['KitchenBots',1,'Commercial kitchens','A product website for commercial barbecue grills and kitchen equipment.',
+ null,'kitchen-bots',
+ 'A product website for KitchenBots — commercial barbecue grills and kitchen equipment. The site is built around the product photography and spec sheets, helping restaurant owners compare models and request demos.',
+ ['Homepage featuring the grill lineup','Product pages with specs and downloads','Comparison view across models','Demo request form']],
+['Eunoia',1,'Study companion','Students upload course materials and ask questions about their own notes. I paired a Flutter mobile interface with a Python and FastAPI backend.',
+ null,null,
+ 'An AI-powered study companion. The Flutter frontend lets students upload PDFs, ask questions, generate quizzes and flashcards, and track streaks. The Python FastAPI backend grounds answers with RAG — FAISS vector search, OCR for scanned material, Whisper voice input — and inference runs locally via Ollama with Qwen 2.5 7B.',
+ ['Flutter app — upload materials screen','Chat interface asking questions about notes','Answer view with citations from the notes','FastAPI backend overview']],
+['AgentIQ',1,'AI creation tools','A conversational brief turns into a React website and an investor pitch deck. Specialized AI agents work on different parts of the same business idea.',
+ 'agentiq','agentiq-psi',
+ 'An AI multi-agent platform that turns a natural-language business brief into a working React website and an investor pitch deck. LangChain and LangGraph orchestrate research, planning, architecture, code generation, validation and repair agents, with SSE progress tracking, GitHub integration and ZIP/PPTX exports.',
+ ['Conversational brief intake','Generated React website preview','Investor pitch deck output','Agent coordination view']],
+['SignKriti',1,'Accessible communication','An Android app for learning and recognizing Indian Sign Language. Our team trained a model on 958 video sequences to recognize 50 individual signs on device.',
+ null,null,
+ 'An Android app bridging deaf and hard-of-hearing communication with Indian Sign Language. MediaPipe extracts 75 hand and body landmarks per frame; a neural network trained on 958 video sequences across 50 signs runs on-device via TensorFlow Lite. Speech-to-text, text-to-speech, a dictionary with videos, lessons, personalized gestures and English/Telugu/Hindi support round it out.',
+ ['App home with learning modules','Sign practice with camera feedback','Recognition results for 50 signs','Model training overview — 958 sequences']],
+['ShopHub',1,'E-commerce','A React and Firebase storefront with product search, saved items, a persistent cart and simulated checkout.',
+ 'shophub',null,
+ 'A responsive e-commerce storefront built with React, Vite and Firebase. Firebase Auth handles sign-in including Google, DummyJSON feeds dynamic product listings, and the Context API manages cart and wishlist state persisted to Firestore. Search, category filters, a shopping-assistant chatbot and a simulated checkout complete the flow.',
+ ['Storefront home with product search','Product detail pages','Persistent cart and saved items','Simulated checkout flow']],
+['Dr C Dental Clinic',3,'Campaign poster','“This too shall pass… But your toothache shouldn’t.” A warm portrait and a bold yellow headline lead into a reminder to seek dental care.',
+ null,null,
+ 'A campaign poster for Dr C Dental Clinic. The line “This too shall pass… But your toothache shouldn’t” pairs a warm portrait with a bold yellow headline, turning a comforting phrase into a nudge to seek dental care.',
+ ['Full campaign poster','Headline and portrait detail','Social media adaptation of the poster']],
+['Let Them Feel, Let Them Speak',3,'Awareness poster','For Magic Youth’s men’s mental health event, I split a silhouette between dark and light blue to contrast the pressure to stay silent with the invitation to ask for help.',
+ null,null,
+ 'An awareness poster for Magic Youth’s men’s mental health event. The silhouette is split between dark and light blue — the pressure to stay silent on one side, the invitation to ask for help on the other.',
+ ['Full awareness poster','Split-silhouette concept detail','Event adaptation of the design']],
+['Signkriti identity',3,'Logo design','A signing hand, raised dots and a pulse line form a green and saffron S for Signkriti.',
+ 'signkriti',null,
+ 'The identity for Signkriti: a signing hand, raised braille dots and a pulse line combine into a green and saffron S. The mark works at app-icon scale and expands into full brand collateral.',
+ ['Logo mark in green and saffron','Construction grid and concept','App icon and brand collateral']]
+]
 const $=s=>document.querySelector(s)
 let currentProject=0,category=0
 function show(i){
  currentProject=i
  const items=projectOrder()
  $('.pager output').textContent=(items.indexOf(i)+1)+' / '+items.length
- const [name,g,detail,desc,img,url]=projects[i]
- $('article').innerHTML=groups[g]+' / '+detail+'<h3 id="title">'+name+'</h3>'+(img?'<img src="'+img+'.webp" alt="'+name+'">':'')+'<p>'+desc+'</p>'+(url?'<a class="black" target="_blank" rel="noopener" href="https://'+url+'.vercel.app">Open preview ↗</a>':'')
+ const [name,g,detail,desc,img,url,about,shots]=projects[i]
+ const slug=(img||name.toLowerCase().replace(/[^a-z0-9]+/g,'-'))
+ const gallery=(shots||[]).map((cap,k)=>'<figure class="shot"><div class="ph" aria-hidden="true"><span>📷</span><em>'+cap+'</em></div><figcaption>'+cap+'</figcaption></figure>').join('')
+ $('article').innerHTML='<p class="kicker">'+groups[g]+' / '+detail+'</p><h3 id="title">'+name+'</h3>'+(img?'<img class="cover" src="'+img+'.webp" alt="'+name+'">':'')+'<p class="lead">'+(about||desc)+'</p>'+((about&&desc&&desc!==about)?'<p>'+desc+'</p>':'')+(gallery?'<h4>Project photos</h4><div class="gallery">'+gallery+'</div><p class="soon">More photos coming soon — screenshots will be added here.</p>':'')+(url?'<a class="black" target="_blank" rel="noopener" href="https://'+url+'.vercel.app">Open preview ↗</a>':'')
  $('dialog').showModal();$('dialog').scrollTop=0
 }
 $('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()}

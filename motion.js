@@ -125,7 +125,13 @@ const toolkit=[
  ['RAG','⌕','Retrieval-augmented generation'],
  ['LangGraph','⎇','Graph-based AI workflows'],
  ['LangChain','⛓','Connecting language models and tools'],
- ['Graphic Design','✎','Visual identities, posters and typography']
+ ['Graphic Design','✎','Visual identities, posters and typography'],
+ ['MySQL','mysql','Relational database design and queries'],
+ ['PostgreSQL','postgresql','Advanced SQL and database management'],
+ ['Python','python','Backend services, scripting and AI tools'],
+ ['Git','git','Version control and collaborative workflows'],
+ ['GitHub','github','Repository hosting, reviews and Actions'],
+ ['FastAPI','fastapi','High-performance Python APIs']
 ]
 function renderSkills(){
  const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
@@ -301,8 +307,9 @@ const entrances=new IntersectionObserver(entries=>{
 },{rootMargin:'0px 0px -6% 0px'})
 document.querySelectorAll('.story,#kitten,.notes,#apps,.folders,.deck,.experience,section>h2,.flight,#contact>a').forEach(el=>entrances.observe(el))
 
-// Draw on a temporary transparent layer over any section.
+// Draw on a temporary transparent layer over any section (skipped when the button is absent).
 const sketch=$('#sketch'),pens=$('#pens'),draw=$('#draw')
+if(draw){
 const brushes=[...pens.children].slice(0,3)
 let stroke=null
 function setDrawing(on){
@@ -339,6 +346,7 @@ addEventListener('keydown',e=>{
  if(e.key==='Escape')setDrawing(false)
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undoStroke()}
 })
+}
 // Keep notes inside the paper area. A tap still follows the project link.
 const notes=[...document.querySelectorAll('.notes a')]
 let layer=1
