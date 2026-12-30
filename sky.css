@@ -109,23 +109,23 @@ section{padding:65px 6%}.notes{flex-direction:column;margin-top:55px;align-items
 /* Opening title */
 body:has(#intro:not([hidden])){overflow:hidden}
 #intro:not([hidden])~.land .title{animation-play-state:paused}
-#intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;color:#fff5d8;background:#103e31;animation:curtain 3.85s both}
+#intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;color:#fff5d8;background:#103e31;animation:curtain 7.2s both}
 #intro[hidden]{display:none}
 #intro button{position:absolute;bottom:5%;right:5%;padding:12px;font-size:15px;font-weight:700}
 .word{display:flex;font-size:min(15vw,30vh);font-weight:900;letter-spacing:-.07em;line-height:1}
-.word span{position:relative;transform-origin:center 85%;animation:stamp .46s cubic-bezier(.2,.8,.3,1.35) both;animation-delay:calc(.94s + var(--n,0)*.1s)}
+.word span{position:relative;transform-origin:center 85%;animation:stamp .46s cubic-bezier(.2,.8,.3,1.35) both;animation-delay:calc(1.16s + var(--n,0)*.13s)}
 .word span:nth-child(3){--n:1}
 .word span:nth-child(4){--n:2}
 .word span:nth-child(5){--n:3}
 .word span:nth-child(7){--n:4}
 .word span:nth-child(8){--n:5}
 .word span:nth-child(9){--n:6}
-.word .lead{animation:hop 1.35s both}
-.lead i{position:absolute;top:.02em;left:.11em;width:.18em;height:.235em;border-radius:50%;background:white;box-shadow:0 0 0 .012em #103e31;animation:wink 2.8s both}
-.lead i+i{left:.305em}
-.lead i:before{content:"";position:absolute;top:25%;left:20%;width:60%;height:60%;background:radial-gradient(circle at 65% 30%,white 9%,#111 11%);border-radius:50%;animation:glance 1.4s both}
-.word .mark{animation:resolve 3s both}
-.mark svg{position:absolute;width:.77em;left:.015em;top:.105em;overflow:visible;color:#fff5d8;animation:pack 3s both}
+.word .lead{animation:hop 1.65s both}
+.word i{position:absolute;top:.02em;left:.11em;width:.18em;height:.235em;border-radius:50%;background:white;box-shadow:0 0 0 .012em #103e31;animation:wink 5.56s both}
+.word i+i{left:.305em}
+.word i:before{content:"";position:absolute;top:25%;left:20%;width:60%;height:60%;background:radial-gradient(circle at 65% 30%,white 9%,#111 11%);border-radius:50%;animation:glance 1.4s both}
+.word .mark{animation:resolve 5.7s both}
+.mark svg{position:absolute;width:.77em;left:.015em;top:.105em;overflow:visible;color:#fff5d8;animation:pack 5.7s both}
 .mark g path{animation:drop .43s cubic-bezier(.2,.85,.3,1.2) 1.58s both}
 .mark g path:nth-child(2){animation-delay:1.79s}
 .mark g path:nth-child(3){animation-delay:2s}
@@ -144,11 +144,52 @@ body:has(#intro:not([hidden])){overflow:hidden}
 @keyframes stamp{from{transform:translateY(.5em) rotate(22deg) scale(0)}70%{transform:scale(1.04,1.1)}}
 @keyframes drop{from{transform:translateY(-175px) rotate(-25deg);opacity:0}30%{opacity:1}}
 @keyframes spark{from{scale:.55;opacity:0}45%{opacity:1}to{scale:1.36;opacity:0}}
-@keyframes pack{0%,87%{scale:1}92%{scale:1.14}100%{scale:0}}
-@keyframes resolve{0%,93%{color:transparent}100%{color:inherit}}
+@keyframes pack{0%,90%{scale:1}95%{scale:1.14}100%{scale:0}}
+@keyframes resolve{0%,96%{color:transparent}100%{color:inherit}}
 @keyframes curtain{
- 0%,75%{background:#103e31;color:#fff5d8}
- 78%,88%{background:#fff5d8;color:#103e31;transform:none}
+ 0%,79%{background:#103e31;color:#fff5d8}
+ 81%,91%{background:#fff5d8;color:#103e31;transform:none}
  100%{background:#fff5d8;color:#103e31;transform:translateY(-101%)}
 }
 @media(prefers-reduced-motion:reduce){#intro{display:none}}
+/* R nudges T, T pushes back, then O makes a break for it. */
+.word span:nth-child(3),.word span:nth-child(4),.word .runner,.word span:nth-child(8){
+ animation-name:stamp,var(--act);
+ animation-duration:.55s,7.2s;
+ animation-delay:calc(1.16s + var(--n)*.13s),0s;
+ animation-timing-function:cubic-bezier(.2,.8,.3,1.35),ease-in-out
+}
+.word span:nth-child(3){--act:shove;color:inherit}
+.word span:nth-child(4){--act:retort}
+.word span:nth-child(8){--act:beckon}
+.word .runner{--act:escapeO}
+.word .runner i{left:.2em}
+.word .runner i+i{left:.4em}
+.word .runner i:before{animation:lookBack 7.2s both}
+.word .rival:nth-child(4) i:before{translate:-32% 5%;animation:none}
+.word .rival:after{content:"";position:absolute;top:.015em;left:.09em;width:.43em;height:.1em;background:#103e31;clip-path:polygon(0 0,48% 50%,100% 0,100% 48%,48% 100%,0 48%);animation:frown 7.2s both}
+.word .rival:nth-child(3):before{content:"";position:absolute;right:-.24em;top:-.52em;width:.44em;height:.46em;background:#dcfa67;clip-path:polygon(42% 100%,0 25%,43% 46%,54% 0,67% 49%,100% 32%);animation:pow 7.2s both}
+@keyframes frown{0%,28%,54%,100%{opacity:0}30%,51%{opacity:1}}
+@keyframes pow{0%,34%,40%,45%,52%,100%{scale:0}36%,47%{scale:1.2}}
+@keyframes shove{
+ 29%{rotate:0deg}33%{rotate:-9deg}36%{rotate:14deg;translate:.045em 0;color:#ff9382}
+ 41%,45%{rotate:5deg;translate:0 0}
+ 49%{rotate:-14deg;translate:-.05em -.16em}
+ 53%{rotate:5deg;translate:0 0}57%{rotate:0deg;color:#fff5d8}
+}
+@keyframes retort{
+ 34%{rotate:0deg}38%{rotate:16deg;translate:.04em -.14em;color:#dcfa67}
+ 43%{rotate:10deg;translate:0 0}47%{rotate:-14deg;translate:-.04em 0}
+ 52%{rotate:6deg}56%{rotate:0deg;color:#fff5d8}
+}
+@keyframes escapeO{
+ 48%{translate:0 0;rotate:0deg}52%{scale:1.13 .76;rotate:-12deg}
+ 57%{translate:.45em -.44em;scale:.94 1.1;rotate:16deg}
+ 61%{translate:.74em 0;scale:1.1 .86;rotate:22deg}
+ 64%,67%{translate:.75em 0;scale:1;rotate:-12deg}
+ 71%{translate:.36em -.52em;rotate:-24deg}
+ 75%{translate:-.04em 0;scale:1.12 .8;rotate:5deg}
+ 78%{translate:0 0;scale:1;rotate:0deg}
+}
+@keyframes lookBack{0%,48%,63%,100%{translate:-33% 0}51%,61%{translate:33% 0}}
+@keyframes beckon{55%,75%{rotate:0deg}60%,66%{rotate:23deg}63%,71%{rotate:-9deg}}

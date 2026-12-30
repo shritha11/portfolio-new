@@ -10,14 +10,14 @@ dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:
 <body id="top">
 <div id="intro" hidden>
  <div class="word" aria-label="Portfolio">
-  <span class="lead">P<i></i><i></i></span><span>O</span><span>R</span><span>T</span><span>F</span><span class="mark">O<svg viewBox="0 0 100 100" aria-hidden="true">
+  <span class="lead">P<i></i><i></i></span><span>O</span><span class="rival">R<i></i><i></i></span><span class="rival">T<i></i><i></i></span><span>F</span><span class="mark">O<svg viewBox="0 0 100 100" aria-hidden="true">
    <g stroke="#103e31" stroke-width="4" stroke-linejoin="round">
     <path fill="#9982ff" d="M3 67 50 40 97 67 50 94Z"/>
     <path fill="#ff9382" d="M3 50 50 23 97 50 50 77Z"/>
     <path fill="#dcfa67" d="M3 33 50 6 97 33 50 60Z"/>
    </g>
    <path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M50 -10v-20M19 -4 6 -21M81 -4l13 -17M50 110v20M19 104 6 121M81 104l13 17"/>
-  </svg></span><span>L</span><span>I</span><span>O</span>
+  </svg></span><span>L</span><span>I</span><span class="runner">O<i></i><i></i></span>
  </div>
  <button type="button">Skip intro ↗</button>
 </div>
@@ -34,7 +34,7 @@ dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:
   document.addEventListener('keydown',escape)
   intro.querySelector('button').onclick=finish
   intro.onanimationend=e=>{if(e.animationName==='curtain') finish()}
-  setTimeout(finish,4600)
+  setTimeout(finish,8100)
  }
 }
 </script>
