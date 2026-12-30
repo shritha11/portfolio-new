@@ -224,6 +224,20 @@ function paintSky(){
  scenery.style.setProperty('--tide',-phase*3+'vh')
  scenery.style.setProperty('--mix',blend(1))
  scenery.style.setProperty('--shade',blend(2))
+ // Use edge distances so the dot canvas persists across long project lists.
+ const radius=Math.min(240,focus*.55,bounds[1].height*.35,bounds[5].height*.35)
+ const fade=distance=>{
+  const p=Math.min(1,Math.max(0,.5+distance/(2*radius)))
+  return p*p*(3-2*p)
+ }
+ const inside=(first,last=first)=>fade(Math.min(focus-bounds[first].top,bounds[last].bottom-focus))
+ const dots=inside(3,4)
+ const grid=inside(1)
+ // Keep an opaque grid behind the dots during their shared transition.
+ const experience=fade(bounds[5].bottom-focus)*fade(focus-bounds[5].top+2*radius)
+ scenery.style.setProperty('--grid',Math.max(grid,experience))
+ scenery.style.setProperty('--dots',dots)
+ scenery.style.setProperty('--paper-shift',phase*2+'vh')
  const idx=innerHeight+scrollY>=document.documentElement.scrollHeight-3?6:bounds.findLastIndex(b=>b.top<=focus)
  const label=places[Math.max(0,idx)].textContent
  if($('#locationName').textContent!==label)$('#locationName').textContent=label

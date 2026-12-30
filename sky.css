@@ -347,3 +347,27 @@ body dialog a:hover{color:var(--light)}
 #experience{padding-bottom:145px}
 #contact{min-height:75svh;display:grid;align-content:center;gap:20px}
 #system summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+
+/* The drafting and dot canvases fade over the landscape at section edges. */
+.universe:before,.universe:after{
+ content:"";position:absolute;inset:-6% 0;z-index:1;pointer-events:none;
+ transform:translateY(var(--paper-shift,0))
+}
+.universe:before{
+ opacity:var(--grid,0);
+ background:
+ radial-gradient(circle,#f3c0db80 1.6px,transparent 2px) center/80px 80px,
+ linear-gradient(90deg,#b68ad938 1px,transparent 1px) calc(50% - 39.5px) center/80px 80px,
+ linear-gradient(#b68ad938 1px,transparent 1px) center calc(50% - 39.5px)/80px 80px,
+ radial-gradient(ellipse at 48% 45%,var(--iris),var(--night) 80%)
+}
+.universe:after{
+ opacity:var(--dots,0);
+ background:
+ radial-gradient(circle,#f3c0db65 1.2px,transparent 1.55px) center/24px 24px,
+ radial-gradient(ellipse at 100% 55%,#7761b075,transparent 62%),
+ linear-gradient(140deg,var(--iris),var(--night) 78%)
+}
+@media(max-width:600px){
+ .universe:before{background-size:48px 48px,48px 48px,48px 48px,cover;background-position:center,calc(50% - 23.5px) center,center calc(50% - 23.5px),center}
+}
