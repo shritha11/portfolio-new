@@ -170,7 +170,7 @@ searchBox.onkeydown=e=>{
  if(e.key==='ArrowDown'){e.preventDefault();apps.firstElementChild?.focus()}
 }
 document.addEventListener('click',e=>{
- if(skills.contains(e.target)||restore.contains(e.target))return
+ if(skills.contains(e.target)||restore.contains(e.target)||e.target.closest("#system"))return
  const r=skills.getBoundingClientRect()
  if(r.top<innerHeight&&r.bottom>0)minimize()
 })
@@ -196,3 +196,51 @@ services.addEventListener('click',e=>{
 document.addEventListener('pointerdown',e=>{
  if(!services.contains(e.target))services.querySelector('.peek')?.classList.remove('peek')
 })
+
+// The whole page shares one backdrop. Interpolate between section centres
+// so changing a project filter or resizing the window cannot expose a seam.
+const scenery=$('.universe'),menu=$('#system details')
+const stops=[
+ [$('.land'),0,.12],[$('#about'),.34,.88],[$('#toolbox'),1,.32],
+ [$('#services'),1,.83],[$('#work'),.7,.92],[$('#experience'),.86,.84],[$('footer'),1,.43]
+]
+const places=[...menu.querySelectorAll('a')]
+let pending=false
+function paintSky(){
+ pending=false
+ const focus=innerHeight*.5
+ const bounds=stops.map(([el])=>el.getBoundingClientRect())
+ const centres=bounds.map(b=>b.top+b.height/2)
+ centres[0]=focus-scrollY
+ centres[6]=Math.max(centres[5]+1,bounds[6].bottom-focus)
+ let next=centres.findIndex(c=>c>=focus)
+ if(next<0)next=6
+ const prev=Math.max(0,next-1)
+ const t=Math.max(0,Math.min(1,(focus-centres[prev])/(centres[next]-centres[prev]||1)))
+ const ease=t*t*(3-2*t)
+ const blend=i=>stops[prev][i]+(stops[next][i]-stops[prev][i])*ease
+ const phase=reduced.matches?0:Math.sin(scrollY/Math.max(innerHeight,500)*1.25)
+ scenery.style.setProperty('--drift',phase*4+'vh')
+ scenery.style.setProperty('--tide',-phase*3+'vh')
+ scenery.style.setProperty('--mix',blend(1))
+ scenery.style.setProperty('--shade',blend(2))
+ const idx=innerHeight+scrollY>=document.documentElement.scrollHeight-3?6:bounds.findLastIndex(b=>b.top<=focus)
+ const label=places[Math.max(0,idx)].textContent
+ if($('#locationName').textContent!==label)$('#locationName').textContent=label
+}
+function scheduleSky(){
+ if(!pending){pending=true;requestAnimationFrame(paintSky)}
+}
+addEventListener('scroll',scheduleSky,{passive:true})
+addEventListener('resize',scheduleSky)
+reduced.addEventListener('change',scheduleSky)
+new ResizeObserver(scheduleSky).observe(document.body)
+paintSky()
+document.addEventListener('click',e=>{
+ if(e.target.closest('a[href="#toolbox"]')){skills.hidden=false;restore.hidden=true}
+ if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false
+})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false})
+function clock(){ $('#system time').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) }
+clock()
+setInterval(clock,15000)
