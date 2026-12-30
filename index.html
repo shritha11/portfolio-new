@@ -57,7 +57,23 @@ dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:
 <a href="#contact" aria-label="Contact"><svg viewBox="0 0 100 100"><path fill="white" d="M31 72Q12 64 12 45C12 5 88 5 88 45Q88 78 44 76Q36 84 19 85Q29 80 31 72"/></svg></a>
 </nav>
 <div class="eyes" aria-hidden="true"><i></i><i></i></div>
-<main><section id="about"><h2>The person<br>behind the pixels</h2><p style="font-size:clamp(23px,3vw,42px);letter-spacing:-.045em;max-width:44ch">I’m Shritha, a designer and software developer. I like working on the small decisions that shape an experience, from how a worker sees their take-home pay in Kaam to when Pawse suggests a break.</p><a class="pin" href="mailto:shrithagoud26@gmail.com">Start a project ↗</a><button id="launch" aria-haspopup="dialog">⌕ Explore my skills <kbd>⌘ K</kbd></button><div class="notes"><a href="#work" onclick="filter(1)">10<small>Development projects</small></a><a href="#work" onclick="filter(2)">02<small>UI/UX case studies</small></a><a href="#work" onclick="filter(3)">04<small>Graphic design entries</small></a></div></section>
+<main><section id="about"><h2>The person<br>behind the pixels</h2><p style="font-size:clamp(23px,3vw,42px);letter-spacing:-.045em;max-width:44ch">I’m Shritha, a designer and software developer. I like working on the small decisions that shape an experience, from how a worker sees their take-home pay in Kaam to when Pawse suggests a break.</p><a class="pin" href="mailto:shrithagoud26@gmail.com">Start a project ↗</a><div class="notes"><a href="#work" onclick="filter(1)">10<small>Development projects</small></a><a href="#work" onclick="filter(2)">02<small>UI/UX case studies</small></a><a href="#work" onclick="filter(3)">04<small>Graphic design entries</small></a></div></section>
+<section id="toolbox">
+<h2>Explore my skills</h2>
+<div class="desktop">
+<button id="launch" aria-controls="skills" hidden>▦ Restore Launchpad <kbd>⌘ K</kbd></button>
+<div id="skills" role="dialog" aria-label="Skills Launchpad">
+<header>
+<div class="lights">
+<button aria-label="Close Launchpad" title="Close">×</button>
+<button aria-label="Minimize Launchpad" title="Minimize">−</button>
+<button aria-label="Zoom Launchpad" title="Zoom" aria-pressed="false">↗</button>
+</div>
+<label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="Search skills" aria-label="Search skills"><kbd>⌘ K</kbd></label>
+</header>
+<div id="apps"></div><div id="detail" aria-live="polite"></div>
+</div></div>
+</section>
 <section id="services">
 <h2><span>✦ Services</span>Where I<br>can help you</h2>
 <button onclick="jump(1)">Development<b>&lt;/&gt;</b><img src="cinehub.webp" alt=""></button>
@@ -71,7 +87,6 @@ dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:
 <div class="row experience"><span>May 2025 – Jun 2025</span><div><b>Internship Studio</b><strong>UI/UX Intern</strong><p>I mapped user flows, sketched wireframes and developed visual systems and high-fidelity screens for product concepts.</p></div></div></section></main>
 <footer id="contact"><a href="mailto:shrithagoud26@gmail.com">Let’s talk ↗</a><div><a href="mailto:shrithagoud26@gmail.com">shrithagoud26@gmail.com</a><a href="https://github.com/shritha11" target="_blank" rel="noopener">GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
 <dialog aria-labelledby="title"><button aria-label="Close" onclick="this.parentNode.close()">×</button><article></article></dialog>
-<dialog id="skills" aria-label="Skills Launchpad"><button aria-label="Close skills" onclick="this.parentNode.close()">×</button><input type="search" placeholder="Search my skills…" aria-label="Search skills" autofocus><div id="apps"></div><div id="detail" aria-live="polite"></div></dialog>
 <script>
 const groups=['All','Development','UI/UX','Graphic design']
 const projects=[

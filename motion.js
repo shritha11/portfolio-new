@@ -34,7 +34,7 @@ function active(){
 }
 addEventListener('scroll',active,{passive:true})
 active()
-let x=innerWidth*.54,y=innerHeight*.2,tx=x,ty=y,frame=0,gazeX=0,gazeY=3
+let x=innerWidth*.73,y=innerHeight*.2,tx=x,ty=y,frame=0,gazeX=0,gazeY=3
 function follow(){
  const dx=tx-x,dy=ty-y,d=Math.max(1,Math.hypot(dx,dy))
  x+=dx*.17;y+=dy*.17
@@ -56,6 +56,7 @@ addEventListener('pointermove',e=>{
 const thoughts=new Map([
  [$('.land'),'okay, the view kinda eats ✦'],
  [$('#about'),'we’re in the lore now'],
+ [$("#toolbox"),"try searching for AI ✦"],
  [$("#services"),"pick a side quest ✦"],
  [$('#work'),'ooh, which one caught your eye?'],
  [$('#experience'),'the character development arc'],
@@ -142,21 +143,43 @@ function renderSkills(){
  })
  detail.textContent=apps.children.length?'Select a skill to explore':'No matches. Try “design” or “AI”.'
 }
-$('#launch').onclick=()=>{
- searchBox.value=''
- renderSkills()
- skills.showModal()
- searchBox.focus()
+const restore=$('#launch'),[closePad,minPad,zoomPad]=skills.querySelectorAll('.lights button')
+function minimize(){
+ if(skills.hidden)return
+ skills.hidden=true
+ restore.hidden=false
+ if(skills.contains(document.activeElement))restore.focus({preventScroll:true})
 }
+function openPad(){
+ restore.hidden=true
+ skills.hidden=false
+ skills.scrollIntoView({block:'center'})
+ searchBox.focus({preventScroll:true})
+ searchBox.select()
+}
+restore.onclick=openPad
+closePad.onclick=minPad.onclick=minimize
+zoomPad.onclick=()=>{
+ zoomPad.setAttribute('aria-pressed',skills.classList.toggle('zoomed'))
+ skills.scrollIntoView({block:'center'})
+}
+renderSkills()
 searchBox.oninput=renderSkills
-searchBox.onkeydown=e=>{if(e.key==='Enter')apps.firstElementChild?.click()}
-skills.onclick=e=>{if(e.target===skills){const r=skills.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)skills.close()}}
+searchBox.onkeydown=e=>{
+ if(e.key==='Enter')apps.firstElementChild?.click()
+ if(e.key==='ArrowDown'){e.preventDefault();apps.firstElementChild?.focus()}
+}
+document.addEventListener('click',e=>{
+ if(skills.contains(e.target)||restore.contains(e.target))return
+ const r=skills.getBoundingClientRect()
+ if(r.top<innerHeight&&r.bottom>0)minimize()
+})
 document.addEventListener('keydown',e=>{
- if(e.key==="Escape"&&skills.open){e.preventDefault();skills.close();return}
- if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!$('#intro:not([hidden])')){
+ if($('dialog[open]')||$('#intro:not([hidden])'))return
+ if(e.key==='Escape'&&skills.contains(document.activeElement)){e.preventDefault();minimize()}
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
   e.preventDefault()
-  if(skills.open)skills.close()
-  else if(!$('dialog[open]'))$('#launch').click()
+  openPad()
  }
 })
 // Touch visitors can inspect a preview before following the link.

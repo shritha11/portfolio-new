@@ -244,3 +244,44 @@ kbd{font-size:14px;background:#ffffff29;border-radius:6px;padding:5px}
  #services button.peek img{opacity:1;scale:1;rotate:6deg}
  #services button.peek:after{content:'Tap again to view projects ↗';position:absolute;left:13px;bottom:3px;font-size:12px;letter-spacing:0}
 }
+
+/* Moonlit desktop */
+#toolbox{background:linear-gradient(#100b4230,#24144045),var(--scene) center/cover;color:white;padding:72px 4% 116px}
+#toolbox h2{text-shadow:0 3px 22px #261a59}
+.desktop{display:grid;place-items:center;margin:38px auto 0;min-height:520px}
+#launch[hidden]{display:none}
+#launch{margin:0;background:#281650a8;backdrop-filter:blur(20px);border:1px solid #fffb;box-shadow:0 12px 30px #20174e55}
+#skills{align-self:start;width:min(100%,820px);padding:20px 30px 26px;border-radius:32px;background:linear-gradient(135deg,#fff3,transparent 34%,#ffcefa12),#20154759;backdrop-filter:blur(28px) saturate(155%);border:1px solid #ffffff89;box-shadow:inset 0 2px 2px #fffa,inset 1px -2px 6px #fff4,0 20px 60px #17092c50;transition:width .35s;animation:lift .32s both}
+#skills.zoomed{width:min(100%,1100px);background-color:#241646a8}
+#skills header{display:grid;grid-template-columns:1fr minmax(0,320px) 1fr;align-items:center;gap:12px}
+.lights{display:flex;gap:9px}
+.lights button{width:16px;height:16px;border-radius:100%;font:900 13px/16px Arial;background:#ff6059;color:transparent;box-shadow:inset 0 0 0 1px #0002}
+.lights button:nth-child(2){background:#ffbf2f}
+.lights button:last-child{background:#2bd54b}
+.lights:hover button,.lights button:focus-visible{color:#341435bf}
+#skills label{display:flex;align-items:center;background:#211b493f;border:1px solid #fff5;border-radius:14px;padding:0 12px;gap:6px;box-shadow:inset 0 1px 4px #10052642}
+#skills label:focus-within{outline:2px solid #ffd2f2}
+#skills input{font:500 16px DM;outline:none;min-width:0;flex:1;padding:10px 0;color-scheme:dark}
+#skills input::placeholder{color:#fff}
+#skills kbd{white-space:nowrap;font-size:11px}
+#apps{min-height:378px;align-content:start}
+#apps button,#detail{color:white;text-shadow:0 1px 5px #12092f}
+#apps i{text-shadow:none;box-shadow:inset 0 2px 4px white,0 5px 9px #22194142}
+#apps button:nth-child(n+11) i{background:linear-gradient(145deg,#f7acff,#6430cb);color:white}
+.zoomed #apps i{width:78px;height:78px}
+#services{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 0% 80%,#d2beff,transparent 54%),radial-gradient(ellipse at 100% 12%,#ffc3e5,transparent 55%),#fff0fa;padding-block:120px}
+#services:before,#services:after{content:"✦";position:absolute;z-index:-1;border:2px solid #fff9;border-radius:100%;width:58vw;height:25vw;rotate:-33deg;box-shadow:0 0 0 26px #ffffff36,0 0 0 50px #ffffff30;left:-32%;bottom:5%;font-size:6vw;color:white;text-shadow:0 5px 18px #cc82dc}
+#services:after{left:73%;top:8%;rotate:142deg}
+#services button{border:1px solid #fff9}
+@media(max-width:740px){
+ #skills{padding:18px 9px;border-radius:22px}
+ #skills header{grid-template-columns:1fr;justify-items:center}
+ .lights{justify-self:start;margin-left:10px;gap:14px}
+ .lights button{width:20px;height:20px;color:#341435bf}
+ #skills label{width:94%}
+ .desktop{min-height:610px}
+ #apps{grid-template-columns:repeat(3,1fr);min-height:420px;gap:6px}
+ .zoomed #apps i{width:54px;height:54px}
+ #skills.zoomed{width:99vw}
+ .desktop:has(.zoomed){margin-inline:-4vw}
+}
