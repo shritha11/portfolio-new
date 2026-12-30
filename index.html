@@ -46,11 +46,11 @@ dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:
  }
 }
 </script>
-<div class="land">
+<div class="land"><div class="breeze" aria-hidden="true"></div>
 <a class="brand" href="#top">SHRITHA✦</a>
 <button class="profile glass" aria-expanded="false"><span class="avatar">S</span><span><small>Designer &amp; developer</small><b>Hi, I’m Shritha!</b></span><span class="bio">I design interfaces, build web and mobile apps, and make posters along the way.</span></button>
 <div class="title">
-<h1>I design<br>&amp; build<br><span>digital</span><br>products.</h1>
+<h1>I design<br>&amp; build<br><span>digital</span><br>products.</h1><svg class="ink" viewBox="0 0 500 50" aria-hidden="true"><path d="M5 34Q211 -4 489 15Q332 19 204 42" pathLength="1" fill="none" stroke="#f3c0db" stroke-linecap="round" stroke-width="7"/></svg>
 <button class="tag" onclick="jump(2)" data-mark="➤">UI/UX Design</button>
 <button class="tag" onclick="jump(1)" data-mark="&lt;/&gt;">Development</button>
 <button class="tag" onclick="jump(3)" data-mark="✎">Graphic Design</button>
@@ -65,7 +65,28 @@ dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:
 <a href="#contact" aria-label="Contact"><svg viewBox="0 0 100 100"><path fill="white" d="M31 72Q12 64 12 45C12 5 88 5 88 45Q88 78 44 76Q36 84 19 85Q29 80 31 72"/></svg></a>
 </nav>
 <div class="eyes" aria-hidden="true"><i></i><i></i></div>
-<main><section id="about"><h2>The person<br>behind the pixels</h2><p style="font-size:clamp(23px,3vw,42px);letter-spacing:-.045em;max-width:44ch">I’m Shritha, a designer and software developer. I like working on the small decisions that shape an experience, from how a worker sees their take-home pay in Kaam to when Pawse suggests a break.</p><a class="pin" href="mailto:shrithagoud26@gmail.com">Start a project ↗</a><div class="notes"><a href="#work" onclick="filter(1)">10<small>Development projects</small></a><a href="#work" onclick="filter(2)">02<small>UI/UX case studies</small></a><a href="#work" onclick="filter(3)">04<small>Graphic design entries</small></a></div></section>
+<main><section id="about"><div class="bio-layout"><button id="kitten" aria-label="Pet the cat">
+<svg viewBox="0 0 410 322" fill="none" aria-hidden="true">
+<ellipse cx="203" cy="287" rx="181" ry="15" fill="#19183f" opacity=".12"/>
+<g stroke="#19183F" stroke-width="5" stroke-linejoin="round">
+<path d="M260 260 Q373 306 353 211 T389 126" stroke-width="24" stroke-linecap="round" class="tail"/>
+<path fill="#282555" d="M112 244 Q104 155 175 139 Q307 123 312 262L290 282H105Z"/>
+<g class="cathead">
+<path fill="#19183f" d="M96 126 L87 38 Q85 18 103 28 L162 63 Q194 54 227 63 L283 25 Q301 16 297 40 L290 126 C322 229 67 229 96 126Z"/>
+<path fill="#f3c0db" stroke="none" d="M105 48L112 90 139 71ZM278 47L246 72 271 88Z"/>
+<g fill="#fff9ee" class="kittyeyes"><ellipse cx="155" cy="122" rx="21" ry="26"/><ellipse cx="231" cy="122" rx="21" ry="26"/>
+<g class="pupils" fill="#19183f"><ellipse cx="157" cy="125" rx="10" ry="15"/><ellipse cx="229" cy="125" rx="10" ry="15"/></g></g>
+<path fill="#f3c0db" stroke="none" d="M185 138Q193 134 201 138L193 146Z"/>
+<path stroke="#f3c0db" stroke-width="3" stroke-linecap="round" d="M193 145q-4 11-13 5m13-5q4 11 13 5M127 146l-54-9m54 17-51 7m182-16 55-8m-55 17 52 7"/>
+</g>
+<path d="M64 170H270L245 280H88Z" fill="#b68ad9"/>
+<path d="M65 170h207l-20 110H85Z" fill="#dfccfa"/>
+<path d="M162 203q0 22 21 23-21 1-21 22-1-21-22-22 21-1 22-23" fill="#fff9ee" stroke="none"/>
+<rect x="75" y="275" width="235" height="13" rx="6" fill="#fff9ee"/>
+<path d="M282 241q38-5 29 31h-47q-2-23 18-31" fill="#292652"/>
+<path d="M40 69q0 31 28 31-28 0-28 31 0-31-28-31 28 0 28-31Z" fill="#F3C0DB" stroke-width="3"/>
+</g></svg><span>pet me ↗</span></button>
+<div class="story"><h2>The person<br>behind the pixels</h2><p style="font-size:clamp(23px,3vw,42px);letter-spacing:-.045em;max-width:44ch">I’m Shritha, a designer and software developer. I like working on the small decisions that shape an experience, from how a worker sees their take-home pay in Kaam to when Pawse suggests a break.</p><a class="pin" href="mailto:shrithagoud26@gmail.com">Start a project ↗</a></div></div><div class="notes"><a href="#work" onclick="filter(1)">10<small>Development projects</small></a><a href="#work" onclick="filter(2)">02<small>UI/UX case studies</small></a><a href="#work" onclick="filter(3)">04<small>Graphic design entries</small></a></div></section>
 <section id="toolbox">
 <h2>Explore my skills</h2>
 <div class="desktop">
@@ -84,16 +105,13 @@ dialog{border:0;border-radius:25px;padding:32px;width:min(92%,690px);background:
 </section>
 <section id="services">
 <h2><span>✦ Services</span>Where I<br>can help you</h2>
-<button onclick="jump(1)">Development<b>&lt;/&gt;</b><img src="cinehub.webp" alt=""></button>
-<button onclick="jump(2)">UI/UX Design<b>➤</b><img src="pawse.webp" alt=""></button>
-<button onclick="jump(3)">Graphic Design<b>✎</b><img src="signkriti.webp" alt=""></button>
-</section>
+<div class="folders"><button onclick="jump(1)"><span class="sheets"><img src="cinehub.webp" alt=""></span><span class="flap"><b>&lt;/&gt;</b><strong>Development</strong><small>Web & mobile apps ↗</small></span></button><button onclick="jump(2)"><span class="sheets"><img src="pawse.webp" alt=""></span><span class="flap"><b>➤</b><strong>UI/UX Design</strong><small>Flows & prototypes ↗</small></span></button><button onclick="jump(3)"><span class="sheets"><img src="signkriti.webp" alt=""></span><span class="flap"><b>✎</b><strong>Graphic Design</strong><small>Posters & identities ↗</small></span></button></div></section>
 <section id="work"><h2>Selected work</h2><div class="filters"></div><div class="deck"></div><div id="list"></div></section>
 <section id="experience"><h2>Experience</h2>
 <div class="row experience"><span>Oct 2026 – Dec 2026</span><div><b>Ebin Tech</b><strong>AI Developer Intern</strong></div></div>
 <div class="row experience"><span>Feb 2026 – Present</span><div><b>Sthiram Services LLP</b><strong>Software Developer Intern</strong><p>I build interactive interfaces and internal tools, with a focus on making everyday tasks easier.</p></div></div>
 <div class="row experience"><span>May 2025 – Jun 2025</span><div><b>Internship Studio</b><strong>UI/UX Intern</strong><p>I mapped user flows, sketched wireframes and developed visual systems and high-fidelity screens for product concepts.</p></div></div></section></main>
-<footer id="contact"><a href="mailto:shrithagoud26@gmail.com">Let’s talk ↗</a><div><a href="mailto:shrithagoud26@gmail.com">shrithagoud26@gmail.com</a><a href="https://github.com/shritha11" target="_blank" rel="noopener">GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
+<footer id="contact"><svg class="flight" viewBox="0 0 600 160" aria-hidden="true"><path d="M2 140C240 119 390 -12 309 28S272 216 565 28" stroke="#fff9ee" stroke-width="3" stroke-dasharray="9 8" fill="none"/><path class="plane" d="M515 26L592 8 555 75 549 43Z M549 43L592 8" fill="#f3c0db" stroke="#19183f" stroke-width="3"/></svg><a href="mailto:shrithagoud26@gmail.com">Let’s talk ↗</a><div><a href="mailto:shrithagoud26@gmail.com">shrithagoud26@gmail.com</a><a href="https://github.com/shritha11" target="_blank" rel="noopener">GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
 <dialog aria-labelledby="title"><button aria-label="Close" onclick="this.parentNode.close()">×</button><article></article></dialog>
 <script>
 const groups=['All','Development','UI/UX','Graphic design']

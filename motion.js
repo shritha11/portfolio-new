@@ -258,3 +258,45 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false})
 function clock(){ $('#system time').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) }
 clock()
 setInterval(clock,15000)
+
+// Desktop details
+for(let i=0;i<18;i++){
+ const petal=document.createElement('i')
+ petal.style.cssText='--left:'+((i*37)%109-13)+'%;--size:'+(8+i%6*2)+'px;--duration:'+(11+i%7)+'s;--start:-'+(i*.93)+'s'
+ $('.breeze').append(petal)
+}
+const kitten=$('#kitten')
+kitten.onclick=()=>{
+ kitten.querySelector('span').textContent='purr.exe ♥'
+ if(reduced.matches)return
+ kitten.animate([{transform:'scale(1)'},{transform:'scale(1.08,.94)'},{transform:'scale(.97,1.08)'},{transform:'none'}],{duration:500})
+ for(let i=-1;i<=1;i++){
+  const heart=document.createElement('i')
+  heart.className='heart'
+  heart.textContent='♥'
+  kitten.append(heart)
+  heart.animate([{transform:'scale(0)'},{transform:'translate('+i*45+'px,-55px)',opacity:1},{transform:'translate('+i*78+'px,-105px) rotate('+i*25+'deg)',opacity:0}],{duration:970,delay:100*Math.abs(i),fill:'both'}).onfinish=()=>heart.remove()
+ }
+}
+kitten.onpointermove=e=>{
+ if(reduced.matches)return
+ const box=kitten.getBoundingClientRect()
+ $('.pupils').style.transform='translate('+((e.clientX-box.left)/box.width-.5)*16+'px,'+((e.clientY-box.top)/box.height-.5)*14+'px)'
+}
+kitten.onpointerleave=()=>$('.pupils').style.transform=''
+const entrances=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(!isIntersecting)continue
+  entrances.unobserve(target)
+  if(reduced.matches)continue
+  const group=target.matches('.notes,.folders,.deck,#apps')?[...target.children]:[target]
+  group.forEach((el,i)=>{
+   const side=i%2?-1:1
+   const from=el.matches('.folders button,.card')?'translate('+side*65+'px,90px) rotate('+side*14+'deg) scale(.8)':
+    el.matches('.notes a')?'translateY(-80px) rotate(-14deg)':el.matches('#apps button')?'scale(.25) translateY(80px)':
+    el.matches('.experience')?'translateX(-65px)':'translateY(44px)'
+   el.animate([{opacity:0,transform:from},{opacity:1,transform:'none'}],{duration:el.matches('#apps button')?475:780,delay:i*(group.length>5?32:125),fill:'backwards',easing:'cubic-bezier(.18,.84,.27,1.09)'})
+  })
+ }
+},{rootMargin:'0px 0px -6% 0px'})
+document.querySelectorAll('.story,#kitten,.notes,#apps,.folders,.deck,.experience,section>h2,.flight,#contact>a').forEach(el=>entrances.observe(el))
