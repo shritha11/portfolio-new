@@ -483,3 +483,12 @@ dialog article{touch-action:pan-y}
 .pond svg{width:100%;display:block}
 .again{position:absolute;top:56%;left:50%;translate:-50% 0;background:var(--cream);color:var(--night);font-size:18px;padding:10px 20px;border-radius:16px;white-space:nowrap}
 @media(max-width:900px){#playCat{bottom:-52px;right:50%;translate:50% 0;white-space:nowrap}}
+
+.resume-link{margin-top:36px}
+.resume-link a,#contact div a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;transition:transform .25s,background-color .25s}
+.resume-link a{padding:13px 24px;border-radius:16px;background:var(--cream);color:var(--night);box-shadow:var(--depth)}
+#contact div{justify-content:flex-start;gap:10px}
+#contact div a{padding:9px 15px;border:var(--edge);border-radius:15px;background:#19183fa6;backdrop-filter:blur(14px)}
+.resume-link a:hover,#contact div a:hover{background:var(--rose);color:var(--night);transform:translateY(-4px)}
+@media(max-width:650px){#contact div{display:grid;grid-template-columns:1fr 1fr;font-size:14px}#contact div a:first-child,#contact div a:last-child{grid-column:1/-1}#contact div a{justify-content:center}#contact .flight{top:5%}}
+#contact{min-height:94svh}
