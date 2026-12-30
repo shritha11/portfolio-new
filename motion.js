@@ -56,6 +56,7 @@ addEventListener('pointermove',e=>{
 const thoughts=new Map([
  [$('.land'),'okay, the view kinda eats ✦'],
  [$('#about'),'we’re in the lore now'],
+ [$("#services"),"pick a side quest ✦"],
  [$('#work'),'ooh, which one caught your eye?'],
  [$('#experience'),'the character development arc'],
  [$('#contact'),'so… are we drafting that email?']
@@ -79,12 +80,7 @@ function watchSection(){
  clearTimeout(waitTimer)
  clearTimeout(hideTimer)
  bubble.classList.remove('visible')
- if(next)waitTimer=setTimeout(()=>{
-  bubble.textContent=thoughts.get(next)
-  placeThought()
-  bubble.classList.add('visible')
-  hideTimer=setTimeout(()=>bubble.classList.remove('visible'),4200)
- },12000)
+ if(next)waitTimer=setTimeout(()=>say(thoughts.get(next)),12000)
 }
 addEventListener('scroll',watchSection,{passive:true})
 addEventListener('resize',watchSection)
@@ -96,3 +92,84 @@ const [month,day]=dock.querySelectorAll('text')
 const today=new Date()
 month.textContent=today.toLocaleString('en-US',{month:'short'}).toUpperCase()
 day.textContent=today.getDate()
+function say(text){
+ if(!eyes.offsetWidth||$('dialog[open]')||$('#intro:not([hidden])'))return
+ clearTimeout(hideTimer)
+ bubble.textContent=text
+ placeThought()
+ bubble.classList.add('visible')
+ hideTimer=setTimeout(()=>bubble.classList.remove('visible'),4300)
+}
+let hint
+dock.addEventListener('pointerenter',()=>hint=setTimeout(()=>say('tiny dock, big main character energy'),900),{once:true})
+dock.addEventListener('pointerleave',()=>clearTimeout(hint))
+$('.filters').addEventListener('click',e=>{
+ const i=[...$('.filters').children].indexOf(e.target)
+ if(i>=0)say(['the whole collection ✦','it runs on my machine :)','let’s zoom in on the details','poster era unlocked'][i])
+})
+$('footer a[href="#top"]').addEventListener('click',()=>setTimeout(()=>{if(scrollY<10)say('round two? i’m in.')},1600))
+const skills=$('#skills'),searchBox=$('#skills input'),apps=$('#apps'),detail=$('#detail')
+const toolkit=[
+ ['React JS','react','Reusable interface components'],
+ ['JavaScript','javascript','Browser interactions and animations'],
+ ['HTML','html5','Semantic page structure'],
+ ['CSS','css3','Responsive layouts and motion'],
+ ['Figma','figma','UI/UX design and prototyping'],
+ ['Canva','canva','Posters and social graphics'],
+ ['Flutter','flutter','Cross-platform mobile interfaces'],
+ ['Dart','dart','Application logic for Flutter'],
+ ['Node JS','nodejs','Server-side JavaScript'],
+ ['Express JS','express','API routes and middleware'],
+ ['LLMs','✦','Large language models for AI applications'],
+ ['RAG','⌕','Retrieval-augmented generation'],
+ ['LangGraph','⎇','Graph-based AI workflows'],
+ ['LangChain','⛓','Connecting language models and tools'],
+ ['Graphic Design','✎','Visual identities, posters and typography']
+]
+function renderSkills(){
+ const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+ apps.replaceChildren()
+ toolkit.forEach(([name,icon,info])=>{
+  if(!norm(name+info).includes(norm(searchBox.value)))return
+  const app=document.createElement('button')
+  app.innerHTML='<i aria-hidden="true">'+(/^[a-z0-9]+$/.test(icon)?'<img alt="" src="icons/'+icon+'.svg">':icon)+'</i>'+name
+  app.onclick=()=>{
+   apps.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false')
+   app.setAttribute('aria-pressed','true')
+   detail.textContent=name+' · '+info
+  }
+  apps.append(app)
+ })
+ detail.textContent=apps.children.length?'Select a skill to explore':'No matches. Try “design” or “AI”.'
+}
+$('#launch').onclick=()=>{
+ searchBox.value=''
+ renderSkills()
+ skills.showModal()
+ searchBox.focus()
+}
+searchBox.oninput=renderSkills
+searchBox.onkeydown=e=>{if(e.key==='Enter')apps.firstElementChild?.click()}
+skills.onclick=e=>{if(e.target===skills){const r=skills.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)skills.close()}}
+document.addEventListener('keydown',e=>{
+ if(e.key==="Escape"&&skills.open){e.preventDefault();skills.close();return}
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!$('#intro:not([hidden])')){
+  e.preventDefault()
+  if(skills.open)skills.close()
+  else if(!$('dialog[open]'))$('#launch').click()
+ }
+})
+// Touch visitors can inspect a preview before following the link.
+const services=$('#services')
+services.addEventListener('click',e=>{
+ const row=e.target.closest('button')
+ if(!row||!matchMedia('(hover:none)').matches||!e.detail)return
+ if(!row.classList.contains('peek')){
+  e.stopPropagation()
+  services.querySelector('.peek')?.classList.remove('peek')
+  row.classList.add('peek')
+ }else row.classList.remove('peek')
+},true)
+document.addEventListener('pointerdown',e=>{
+ if(!services.contains(e.target))services.querySelector('.peek')?.classList.remove('peek')
+})
