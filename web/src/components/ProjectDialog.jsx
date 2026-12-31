@@ -58,7 +58,8 @@ export default function ProjectDialog() {
     .filter((i) => !type || projects[i][8] === type)
   const position = order.indexOf(current) + 1
 
-  const illustrated = (g === 2 || g === 3) && Boolean(shots?.[0]?.src)
+  const mobile = img === 'projects/signkriti/home'
+  const illustrated = (mobile || g === 2 || g === 3) && Boolean(shots?.[0]?.src)
   const poster = g === 3 && illustrated
   const external = url?.startsWith('https://')
   const gallery = (shots || [])
@@ -100,13 +101,13 @@ export default function ProjectDialog() {
       <article aria-live="polite" ref={articleRef}>
         <p className="kicker">{groups[g]} / {detail}</p>
         <h3 id="title">{name}</h3>
-        {img && !poster && <img className="cover" src={img + '.webp'} alt={name} />}
+        {img && !poster && !mobile && <img className="cover" src={img + '.webp'} alt={name} />}
         <p className="lead">{about || desc}</p>
         {about && desc && desc !== about && <p>{desc}</p>}
         {gallery.length > 0 && (
           <>
-            <h4>{poster ? 'Poster artwork · Recreated preview' : illustrated ? 'Case study · Recreated previews' : 'Project photos'}</h4>
-            <div className={illustrated ? 'gallery study' : 'gallery'}>{gallery}</div>
+            <h4>{mobile ? 'Mobile app · Recreated previews' : poster ? 'Poster artwork · Recreated previews' : illustrated ? 'Case study · Recreated previews' : 'Project photos'}</h4>
+            <div className={mobile ? 'gallery study phones' : illustrated ? 'gallery study' : 'gallery'}>{gallery}</div>
             {!illustrated && <p className="soon">More photos coming soon — screenshots will be added here.</p>}
           </>
         )}
