@@ -93,11 +93,19 @@ export const projects = [
     'An AI multi-agent platform that turns a natural-language business brief into a working React website and an investor pitch deck. LangChain and LangGraph orchestrate research, planning, architecture, code generation, validation and repair agents, with SSE progress tracking, GitHub integration and ZIP/PPTX exports.',
     ['Conversational brief intake', 'Generated React website preview', 'Investor pitch deck output', 'Agent coordination view'], 'personal'],
 
-  ['SignKriti', 1, 'Accessible communication',
-    'An Android app for learning and recognizing Indian Sign Language. Our team trained a model on 958 video sequences to recognize 50 individual signs on device.',
-    null, null,
-    'An Android app bridging deaf and hard-of-hearing communication with Indian Sign Language. MediaPipe extracts 75 hand and body landmarks per frame; a neural network trained on 958 video sequences across 50 signs runs on-device via TensorFlow Lite. Speech-to-text, text-to-speech, a dictionary with videos, lessons, personalized gestures and English/Telugu/Hindi support round it out.',
-    ['App home with learning modules', 'Sign practice with camera feedback', 'Recognition results for 50 signs', 'Model training overview — 958 sequences'], 'personal'],
+  ['SignKriti', 1, 'Android mobile app',
+    'Our team trained a model on 958 video sequences to recognize 50 Indian Sign Language signs on the device. MediaPipe tracks hand and body movements, and TensorFlow Lite runs the model.',
+    'projects/signkriti/home', null,
+    'SignKriti lets people switch between signing, speaking and typing in a conversation. Learners can slow down a sign video, try a quiz and practise with the camera. Each profile keeps its own streak and language preference in English, Telugu or Hindi.',
+    [
+      { src: 'projects/signkriti/home.webp', cap: 'Home · Daily practice and translation shortcuts' },
+      { src: 'projects/signkriti/speech.webp', cap: 'Speech to Sign · Replay a sentence as sign clips' },
+      { src: 'projects/signkriti/conversation.webp', cap: 'Conversation · Speech and camera input' },
+      { src: 'projects/signkriti/lesson.webp', cap: 'Lesson · Adjust the playback speed' },
+      { src: 'projects/signkriti/quiz.webp', cap: 'Quiz · Choose the sign for “Bank”' },
+      { src: 'projects/signkriti/phrases.webp', cap: 'Phrases · Spoken greetings and emergency SMS' },
+      { src: 'projects/signkriti/profile.webp', cap: 'Profile · Language and hearing preferences' }
+    ], 'personal'],
 
   ['ShopHub', 1, 'E-commerce',
     'A React and Firebase storefront with product search, saved items, a persistent cart and simulated checkout.',
@@ -113,10 +121,16 @@ export const projects = [
       { src: 'golden-hour.webp', cap: 'Save Your Smile · The Golden Hour' }
     ], 'client'],
 
-  ['Poster', 3, 'Personal project',
-    'For Magic Youth’s men’s mental health event, I used a single silhouette across two shades of blue to contrast the pressure to stay silent with the courage to ask for help.',
-    'awareness', null, null,
-    [{ src: 'awareness.webp', cap: 'Magic Youth · Men’s mental health awareness' }], 'personal'],
+  ['Poster', 3, 'Campus events',
+    'For the men’s mental health event, I split one silhouette across two shades of blue to contrast the pressure to stay silent with the courage to ask for help.',
+    'awareness', null,
+    'In my second year at Loyola Academy, I served as Creative Head of the Magic Youth Core Committee. I designed posters for Fit India Ride and Elevate, along with event brochures, certificates and the badge our committee wore.',
+    [
+      { src: 'awareness.webp', cap: 'Magic Youth · Men’s mental health awareness' },
+      { src: 'projects/posters/ride.webp', cap: 'Magic Youth · Fit India Ride' },
+      { src: 'projects/posters/elevate.webp', cap: 'Magic Youth · Elevate' },
+      { src: 'projects/posters/tech.webp', cap: 'Computer Science & Engineering · TechXcelerate' }
+    ], 'personal'],
 
   ['Signkriti identity', 3, 'Logo design',
     'A signing hand, raised dots and a pulse line form a green and saffron S for Signkriti.',

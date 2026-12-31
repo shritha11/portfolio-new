@@ -536,3 +536,6 @@ dialog .shot img.real:hover{transform:scale(1.02)}
 
 dialog .gallery.study{grid-template-columns:minmax(0,1fr);gap:24px}
 dialog .study .shot img.real{display:block;width:100%;height:auto;aspect-ratio:auto;border-radius:12px;cursor:zoom-in}
+
+dialog .gallery.study.phones{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px 18px}
+dialog .phones .shot{width:100%;max-width:320px;justify-self:center}
