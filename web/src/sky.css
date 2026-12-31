@@ -533,3 +533,6 @@ dialog .soon{font-size:13px;font-style:italic;opacity:.75;margin-top:10px}
 /* Real project screenshots in the gallery */
 dialog .shot img.real{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;border-radius:14px;border:var(--edge);box-shadow:0 6px 18px #130f3b55;display:block}
 dialog .shot img.real:hover{transform:scale(1.02)}
+
+dialog .gallery.study{grid-template-columns:minmax(0,1fr);gap:24px}
+dialog .study .shot img.real{display:block;width:100%;height:auto;aspect-ratio:auto;border-radius:12px;cursor:zoom-in}

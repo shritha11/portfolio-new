@@ -526,3 +526,6 @@ dialog .shot .ph em{font-style:normal;font-size:13px;font-weight:600;line-height
 dialog .shot figcaption{font-size:13px;margin-top:7px;color:var(--rose)}
 dialog .soon{font-size:13px;font-style:italic;opacity:.75;margin-top:10px}
 @media(max-width:600px){dialog .gallery{grid-template-columns:1fr}}
+
+dialog .gallery.study{grid-template-columns:minmax(0,1fr);gap:24px}
+dialog .study .shot img.real{display:block;width:100%;height:auto;aspect-ratio:auto;border-radius:12px;cursor:zoom-in}

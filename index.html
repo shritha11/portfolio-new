@@ -130,7 +130,13 @@ const projects=[
 ['Pawse',2,'Digital wellbeing','How do you interrupt a scrolling habit without locking someone out? I interviewed users and compared four wellness apps. Those insights shaped a gentle check-in, a choice of voice or text journaling and a dashboard for tracking moods over time.',
  'pawse',null,
  'A calming wellness app that interrupts mindless scrolling with gentle prompts instead of harshly blocking social apps. Research included competitive analysis (Reflectly, Jour, Daylio, Forest), user interviews, a persona and an empathy map. I designed the information architecture, wireframes, visual style and key screens for journaling, mood tracking, mindful breaks and a personal wellness dashboard.',
- ['Check-in screen with the single-question prompt','Voice and text journaling options','Mood dashboard with weekly trends','Onboarding flow explaining the gentle-nudge approach']],
+ [
+      { src: 'projects/pawse/1.webp', cap: 'The problem and the proposed solution' },
+      { src: 'projects/pawse/2.webp', cap: 'Comparing four wellness apps' },
+      { src: 'projects/pawse/3.webp', cap: 'Writing and filtering journal entries' },
+      { src: 'projects/pawse/4.webp', cap: 'Community search and therapist discovery' },
+      { src: 'projects/pawse/5.webp', cap: 'Themes, wellness tools and community screens' }
+    ]],
 ['CineHub',1,'Movie discovery','A shared watchlist helps friends decide what to watch. I built a movie discovery platform with personalized recommendations and social viewing features.',
  'cinehub',null,
  'An AI-powered movie discovery and social watching platform built with React, Node.js, Express and Firebase. TMDB powers discovery, Google Gemini recommends films by mood and chats as a movie companion, and Watch Together rooms sync playback with live chat. Viewing-statistics dashboards visualise habits with Recharts.',
@@ -138,8 +144,24 @@ const projects=[
 ['Kaam',2,'Gig work','I traced how a booking fee reaches a worker and audited the Urban Company partner experience. My design shows take-home pay after a flat ₹30 fee, lets workers carry their skill badges between jobs and gives senior workers a role in dispute review.',
  'kaam',null,
  'A dignity-first mobile app concept for India\u2019s blue-collar workers, built around a flat ₹30 fee, transparent earnings and worker-owned reputation. I broke down where a worker\u2019s booking money goes, audited the Urban Company partner app for dark patterns, and designed multilingual icon-led onboarding, an earnings dashboard, portable skill badges and a dispute process reviewed by senior workers.',
- ['Take-home pay view after the flat fee','Skill badges that travel between jobs','Dispute review flow for senior workers','Partner onboarding and audit trail']],
-['Poster & UI collection',3,'Event posters and screens','TechXcelerate and Fit India Ride posters sit alongside mobile designs for travel and digital wellbeing.',
+ [
+      { src: 'projects/kaam/1.webp', cap: 'Worker dashboard and nearby jobs' },
+      { src: 'projects/kaam/2.webp', cap: 'Four patterns in workers’ experiences' },
+      { src: 'projects/kaam/3.webp', cap: 'Onboarding from language selection to earnings' },
+      { src: 'projects/kaam/4.webp', cap: 'Booking fees and rating requirements' }
+    ]],
+['Quad', 2, 'Campus planning',
+    'Quad helps students decide what to do next when classes, deadlines and attendance requirements compete for attention.',
+    'quad', 'https://www.behance.net/gallery/260724991/Quad-A-Campus-App-That-Tells-You-What-to-Do-Next',
+    'I designed the Today screen around one immediate decision. A student with 54.5% attendance in Operating Systems can see that reaching 75% takes 36 consecutive classes, set reminders and track progress. The desktop view compares subjects, while the mobile flow keeps the next action within reach.',
+    [
+      { src: 'projects/quad/1.webp', cap: 'Wireframes for recovering attendance in one subject' },
+      { src: 'projects/quad/2.webp', cap: 'Today’s priority and class schedule on desktop' },
+      { src: 'projects/quad/3.webp', cap: 'Mobile recovery plan and assignments' },
+      { src: 'projects/quad/4.webp', cap: 'Attendance by subject and the impact of missing a class' }
+    ]],
+
+  ['Poster & UI collection',3,'Event posters and screens','TechXcelerate and Fit India Ride posters sit alongside mobile designs for travel and digital wellbeing.',
  'extraa',null,
  'A collection of event posters and product screens made across college fests and side projects — TechXcelerate and Fit India Ride posters, plus mobile interfaces for travel and digital wellbeing apps.',
  ['TechXcelerate event poster','Fit India Ride campaign poster','Travel app screen design','Digital wellbeing app screen']],
@@ -196,8 +218,13 @@ function show(i){
  $('.pager output').textContent=(items.indexOf(i)+1)+' / '+items.length
  const [name,g,detail,desc,img,url,about,shots]=projects[i]
  const slug=(img||name.toLowerCase().replace(/[^a-z0-9]+/g,'-'))
- const gallery=(shots||[]).map((cap,k)=>'<figure class="shot"><div class="ph" aria-hidden="true"><span>📷</span><em>'+cap+'</em></div><figcaption>'+cap+'</figcaption></figure>').join('')
- $('article').innerHTML='<p class="kicker">'+groups[g]+' / '+detail+'</p><h3 id="title">'+name+'</h3>'+(img?'<img class="cover" src="'+img+'.webp" alt="'+name+'">':'')+'<p class="lead">'+(about||desc)+'</p>'+((about&&desc&&desc!==about)?'<p>'+desc+'</p>':'')+(gallery?'<h4>Project photos</h4><div class="gallery">'+gallery+'</div><p class="soon">More photos coming soon — screenshots will be added here.</p>':'')+(url?'<a class="black" target="_blank" rel="noopener" href="https://'+url+'.vercel.app">Open preview ↗</a>':'')
+ const gallery=(shots||[]).map(shot=>{
+  if(typeof shot==='string')return '<figure class="shot"><div class="ph" aria-hidden="true"><span>📷</span><em>'+shot+'</em></div><figcaption>'+shot+'</figcaption></figure>'
+  return '<figure class="shot"><a target="_blank" rel="noopener" href="'+shot.src+'"><img class="real" src="'+shot.src+'" alt="'+shot.cap+'"></a><figcaption>'+shot.cap+'</figcaption></figure>'
+ }).join('')
+ const study=g===2 && shots?.[0]?.src
+ const link=url?.startsWith('https://')
+ $('article').innerHTML='<p class="kicker">'+groups[g]+' / '+detail+'</p><h3 id="title">'+name+'</h3>'+(img?'<img class="cover" src="'+img+'.webp" alt="'+name+'">':'')+'<p class="lead">'+(about||desc)+'</p>'+((about&&desc&&desc!==about)?'<p>'+desc+'</p>':'')+(study?'<h4>Case study · Recreated previews</h4><div class="gallery study">'+gallery+'</div>':gallery?'<h4>Project photos</h4><div class="gallery">'+gallery+'</div><p class="soon">More photos coming soon — screenshots will be added here.</p>':'')+(url?'<a class="black" target="_blank" rel="noopener" href="'+(link?url:'https://'+url+'.vercel.app')+'">'+(link?'View case study on Behance':'Open preview')+' ↗</a>':'')
  $('dialog').showModal();$('dialog').scrollTop=0
 }
 $('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()}

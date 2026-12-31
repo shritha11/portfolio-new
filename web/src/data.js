@@ -15,7 +15,13 @@ export const projects = [
     'How do you interrupt a scrolling habit without locking someone out? I interviewed users and compared four wellness apps. Those insights shaped a gentle check-in, a choice of voice or text journaling and a dashboard for tracking moods over time.',
     'pawse', null,
     'A calming wellness app that interrupts mindless scrolling with gentle prompts instead of harshly blocking social apps. Research included competitive analysis (Reflectly, Jour, Daylio, Forest), user interviews, a persona and an empathy map. I designed the information architecture, wireframes, visual style and key screens for journaling, mood tracking, mindful breaks and a personal wellness dashboard.',
-    ['Check-in screen with the single-question prompt', 'Voice and text journaling options', 'Mood dashboard with weekly trends', 'Onboarding flow explaining the gentle-nudge approach'], 'personal'],
+    [
+      { src: 'projects/pawse/1.webp', cap: 'The problem and the proposed solution' },
+      { src: 'projects/pawse/2.webp', cap: 'Comparing four wellness apps' },
+      { src: 'projects/pawse/3.webp', cap: 'Writing and filtering journal entries' },
+      { src: 'projects/pawse/4.webp', cap: 'Community search and therapist discovery' },
+      { src: 'projects/pawse/5.webp', cap: 'Themes, wellness tools and community screens' }
+    ], 'personal'],
 
   ['CineHub', 1, 'Movie discovery',
     'A shared watchlist helps friends decide what to watch. I built a movie discovery platform with personalized recommendations and social viewing features.',
@@ -27,7 +33,23 @@ export const projects = [
     'I traced how a booking fee reaches a worker and audited the Urban Company partner experience. My design shows take-home pay after a flat ₹30 fee, lets workers carry their skill badges between jobs and gives senior workers a role in dispute review.',
     'kaam', null,
     'A dignity-first mobile app concept for India\u2019s blue-collar workers, built around a flat ₹30 fee, transparent earnings and worker-owned reputation. I broke down where a worker\u2019s booking money goes, audited the Urban Company partner app for dark patterns, and designed multilingual icon-led onboarding, an earnings dashboard, portable skill badges and a dispute process reviewed by senior workers.',
-    ['Take-home pay view after the flat fee', 'Skill badges that travel between jobs', 'Dispute review flow for senior workers', 'Multilingual icon-led onboarding'], 'personal'],
+    [
+      { src: 'projects/kaam/1.webp', cap: 'Worker dashboard and nearby jobs' },
+      { src: 'projects/kaam/2.webp', cap: 'Four patterns in workers’ experiences' },
+      { src: 'projects/kaam/3.webp', cap: 'Onboarding from language selection to earnings' },
+      { src: 'projects/kaam/4.webp', cap: 'Booking fees and rating requirements' }
+    ], 'personal'],
+
+  ['Quad', 2, 'Campus planning',
+    'Quad helps students decide what to do next when classes, deadlines and attendance requirements compete for attention.',
+    'quad', 'https://www.behance.net/gallery/260724991/Quad-A-Campus-App-That-Tells-You-What-to-Do-Next',
+    'I designed the Today screen around one immediate decision. A student with 54.5% attendance in Operating Systems can see that reaching 75% takes 36 consecutive classes, set reminders and track progress. The desktop view compares subjects, while the mobile flow keeps the next action within reach.',
+    [
+      { src: 'projects/quad/1.webp', cap: 'Wireframes for recovering attendance in one subject' },
+      { src: 'projects/quad/2.webp', cap: 'Today’s priority and class schedule on desktop' },
+      { src: 'projects/quad/3.webp', cap: 'Mobile recovery plan and assignments' },
+      { src: 'projects/quad/4.webp', cap: 'Attendance by subject and the impact of missing a class' }
+    ], 'personal'],
 
   ['Poster & UI collection', 3, 'Event posters and screens',
     'TechXcelerate and Fit India Ride posters sit alongside mobile designs for travel and digital wellbeing.',
