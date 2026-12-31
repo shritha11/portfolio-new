@@ -18,7 +18,7 @@ export const projects = [
 
   ['Kaam', 2, 'Gig work',
     'I traced how a booking fee reaches a worker and audited the Urban Company partner experience. My design shows take-home pay after a flat ₹30 fee, lets workers carry their skill badges between jobs and gives senior workers a role in dispute review.',
-    'kaam', null,
+    'kaam', 'https://www.behance.net/gallery/253251393/Kaam-A-worker-first-gig-platform',
     'A dignity-first mobile app concept for India\u2019s blue-collar workers, built around a flat ₹30 fee, transparent earnings and worker-owned reputation. I broke down where a worker\u2019s booking money goes, audited the Urban Company partner app for dark patterns, and designed multilingual icon-led onboarding, an earnings dashboard, portable skill badges and a dispute process reviewed by senior workers.',
     [
       { src: 'projects/kaam/1.webp', cap: 'Worker dashboard and nearby jobs' },
@@ -29,7 +29,7 @@ export const projects = [
 
   ['Pawse', 2, 'Digital wellbeing',
     'How do you interrupt a scrolling habit without locking someone out? I interviewed users and compared four wellness apps. Those insights shaped a gentle check-in, a choice of voice or text journaling and a dashboard for tracking moods over time.',
-    'pawse', null,
+    'pawse', 'https://www.behance.net/gallery/227858417/Pawse-A-Mental-Health-App',
     'A calming wellness app that interrupts mindless scrolling with gentle prompts instead of harshly blocking social apps. Research included competitive analysis (Reflectly, Jour, Daylio, Forest), user interviews, a persona and an empathy map. I designed the information architecture, wireframes, visual style and key screens for journaling, mood tracking, mindful breaks and a personal wellness dashboard.',
     [
       { src: 'projects/pawse/1.webp', cap: 'The problem and the proposed solution' },
