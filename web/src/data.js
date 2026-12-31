@@ -105,17 +105,18 @@ export const projects = [
     'A responsive e-commerce storefront built with React, Vite and Firebase. Firebase Auth handles sign-in including Google, DummyJSON feeds dynamic product listings, and the Context API manages cart and wishlist state persisted to Firestore. Search, category filters, a shopping-assistant chatbot and a simulated checkout complete the flow.',
     ['Storefront home with product search', 'Product detail pages', 'Persistent cart and saved items', 'Simulated checkout flow'], 'personal'],
 
-  ['Dr C Dental Clinic', 3, 'Campaign poster',
-    '\u201CThis too shall pass\u2026 But your toothache shouldn\u2019t.\u201D A warm portrait and a bold yellow headline lead into a reminder to seek dental care.',
-    null, null,
-    'A campaign poster for Dr C Dental Clinic. The line \u201CThis too shall pass\u2026 But your toothache shouldn\u2019t\u201D pairs a warm portrait with a bold yellow headline, turning a comforting phrase into a nudge to seek dental care.',
-    ['Full campaign poster', 'Headline and portrait detail', 'Social media adaptation of the poster'], 'client'],
+  ['Dr C Dental Clinic', 3, 'Dental care posters',
+    'Two posters for Dr C Dental Clinic in Kompally, Hyderabad. In the first, a child draws a crack through a tooth. In the second, an hourglass beside a fractured tooth shows why time matters in a dental emergency.',
+    'dr-c', null, null,
+    [
+      { src: 'dr-c.webp', cap: 'Cracked Tooth Emergency' },
+      { src: 'golden-hour.webp', cap: 'Save Your Smile · The Golden Hour' }
+    ], 'client'],
 
-  ['Let Them Feel, Let Them Speak', 3, 'Awareness poster',
-    'For Magic Youth\u2019s men\u2019s mental health event, I split a silhouette between dark and light blue to contrast the pressure to stay silent with the invitation to ask for help.',
-    null, null,
-    'An awareness poster for Magic Youth\u2019s men\u2019s mental health event. The silhouette is split between dark and light blue — the pressure to stay silent on one side, the invitation to ask for help on the other.',
-    ['Full awareness poster', 'Split-silhouette concept detail', 'Event adaptation of the design'], 'personal'],
+  ['Poster', 3, 'Personal project',
+    'For Magic Youth’s men’s mental health event, I used a single silhouette across two shades of blue to contrast the pressure to stay silent with the courage to ask for help.',
+    'awareness', null, null,
+    [{ src: 'awareness.webp', cap: 'Magic Youth · Men’s mental health awareness' }], 'personal'],
 
   ['Signkriti identity', 3, 'Logo design',
     'A signing hand, raised dots and a pulse line form a green and saffron S for Signkriti.',

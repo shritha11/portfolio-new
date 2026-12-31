@@ -58,7 +58,8 @@ export default function ProjectDialog() {
     .filter((i) => !type || projects[i][8] === type)
   const position = order.indexOf(current) + 1
 
-  const study = g === 2 && Boolean(shots?.[0]?.src)
+  const illustrated = (g === 2 || g === 3) && Boolean(shots?.[0]?.src)
+  const poster = g === 3 && illustrated
   const external = url?.startsWith('https://')
   const gallery = (shots || [])
     .map((shot, k) => {
@@ -99,14 +100,14 @@ export default function ProjectDialog() {
       <article aria-live="polite" ref={articleRef}>
         <p className="kicker">{groups[g]} / {detail}</p>
         <h3 id="title">{name}</h3>
-        {img && <img className="cover" src={img + '.webp'} alt={name} />}
+        {img && !poster && <img className="cover" src={img + '.webp'} alt={name} />}
         <p className="lead">{about || desc}</p>
         {about && desc && desc !== about && <p>{desc}</p>}
         {gallery.length > 0 && (
           <>
-            <h4>{study ? 'Case study · Recreated previews' : 'Project photos'}</h4>
-            <div className={study ? 'gallery study' : 'gallery'}>{gallery}</div>
-            {!study && <p className="soon">More photos coming soon — screenshots will be added here.</p>}
+            <h4>{poster ? 'Poster artwork · Recreated preview' : illustrated ? 'Case study · Recreated previews' : 'Project photos'}</h4>
+            <div className={illustrated ? 'gallery study' : 'gallery'}>{gallery}</div>
+            {!illustrated && <p className="soon">More photos coming soon — screenshots will be added here.</p>}
           </>
         )}
         {url && (

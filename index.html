@@ -197,15 +197,20 @@ const projects=[
  'shophub',null,
  'A responsive e-commerce storefront built with React, Vite and Firebase. Firebase Auth handles sign-in including Google, DummyJSON feeds dynamic product listings, and the Context API manages cart and wishlist state persisted to Firestore. Search, category filters, a shopping-assistant chatbot and a simulated checkout complete the flow.',
  ['Storefront home with product search','Product detail pages','Persistent cart and saved items','Simulated checkout flow']],
-['Dr C Dental Clinic',3,'Campaign poster','“This too shall pass… But your toothache shouldn’t.” A warm portrait and a bold yellow headline lead into a reminder to seek dental care.',
- null,null,
- 'A campaign poster for Dr C Dental Clinic. The line “This too shall pass… But your toothache shouldn’t” pairs a warm portrait with a bold yellow headline, turning a comforting phrase into a nudge to seek dental care.',
- ['Full campaign poster','Headline and portrait detail','Social media adaptation of the poster']],
-['Let Them Feel, Let Them Speak',3,'Awareness poster','For Magic Youth’s men’s mental health event, I split a silhouette between dark and light blue to contrast the pressure to stay silent with the invitation to ask for help.',
- null,null,
- 'An awareness poster for Magic Youth’s men’s mental health event. The silhouette is split between dark and light blue — the pressure to stay silent on one side, the invitation to ask for help on the other.',
- ['Full awareness poster','Split-silhouette concept detail','Event adaptation of the design']],
-['Signkriti identity',3,'Logo design','A signing hand, raised dots and a pulse line form a green and saffron S for Signkriti.',
+['Dr C Dental Clinic', 3, 'Dental care posters',
+    'Two posters for Dr C Dental Clinic in Kompally, Hyderabad. In the first, a child draws a crack through a tooth. In the second, an hourglass beside a fractured tooth shows why time matters in a dental emergency.',
+    'dr-c', null, null,
+    [
+      { src: 'dr-c.webp', cap: 'Cracked Tooth Emergency' },
+      { src: 'golden-hour.webp', cap: 'Save Your Smile · The Golden Hour' }
+    ], 'client'],
+
+  ['Poster', 3, 'Personal project',
+    'For Magic Youth’s men’s mental health event, I used a single silhouette across two shades of blue to contrast the pressure to stay silent with the courage to ask for help.',
+    'awareness', null, null,
+    [{ src: 'awareness.webp', cap: 'Magic Youth · Men’s mental health awareness' }], 'personal'],
+
+  ['Signkriti identity',3,'Logo design','A signing hand, raised dots and a pulse line form a green and saffron S for Signkriti.',
  'signkriti',null,
  'The identity for Signkriti: a signing hand, raised braille dots and a pulse line combine into a green and saffron S. The mark works at app-icon scale and expands into full brand collateral.',
  ['Logo mark in green and saffron','Construction grid and concept','App icon and brand collateral']]
@@ -222,9 +227,10 @@ function show(i){
   if(typeof shot==='string')return '<figure class="shot"><div class="ph" aria-hidden="true"><span>📷</span><em>'+shot+'</em></div><figcaption>'+shot+'</figcaption></figure>'
   return '<figure class="shot"><a target="_blank" rel="noopener" href="'+shot.src+'"><img class="real" src="'+shot.src+'" alt="'+shot.cap+'"></a><figcaption>'+shot.cap+'</figcaption></figure>'
  }).join('')
- const study=g===2 && shots?.[0]?.src
+ const illustrated=(g===2||g===3) && shots?.[0]?.src
+ const poster=g===3 && illustrated
  const link=url?.startsWith('https://')
- $('article').innerHTML='<p class="kicker">'+groups[g]+' / '+detail+'</p><h3 id="title">'+name+'</h3>'+(img?'<img class="cover" src="'+img+'.webp" alt="'+name+'">':'')+'<p class="lead">'+(about||desc)+'</p>'+((about&&desc&&desc!==about)?'<p>'+desc+'</p>':'')+(study?'<h4>Case study · Recreated previews</h4><div class="gallery study">'+gallery+'</div>':gallery?'<h4>Project photos</h4><div class="gallery">'+gallery+'</div><p class="soon">More photos coming soon — screenshots will be added here.</p>':'')+(url?'<a class="black" target="_blank" rel="noopener" href="'+(link?url:'https://'+url+'.vercel.app')+'">'+(link?'View case study on Behance':'Open preview')+' ↗</a>':'')
+ $('article').innerHTML='<p class="kicker">'+groups[g]+' / '+detail+'</p><h3 id="title">'+name+'</h3>'+(img&&!poster?'<img class="cover" src="'+img+'.webp" alt="'+name+'">':'')+'<p class="lead">'+(about||desc)+'</p>'+((about&&desc&&desc!==about)?'<p>'+desc+'</p>':'')+(illustrated?'<h4>'+(poster?'Poster artwork · Recreated preview':'Case study · Recreated previews')+'</h4><div class="gallery study">'+gallery+'</div>':gallery?'<h4>Project photos</h4><div class="gallery">'+gallery+'</div><p class="soon">More photos coming soon — screenshots will be added here.</p>':'')+(url?'<a class="black" target="_blank" rel="noopener" href="'+(link?url:'https://'+url+'.vercel.app')+'">'+(link?'View case study on Behance':'Open preview')+' ↗</a>':'')
  $('dialog').showModal();$('dialog').scrollTop=0
 }
 $('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()}
