@@ -45,18 +45,19 @@ export default function Hero() {
       >
         <span className="avatar">S</span>
         <span>
-          <small>Designer &amp; developer</small>
+          <small>Designer who codes</small>
           <b>Hi, I'm Shritha!</b>
         </span>
         <span className="bio">I design interfaces, build web and mobile apps, and make posters along the way.</span>
       </button>
       <div className="title">
         <h1>
-          I design<br />&amp; build<br /><span>digital</span><br />products.
+          Product<br />Designer<br /><span>&amp; UX</span><br />Engineer.
         </h1>
         <button className="tag" onClick={() => jump(2)} data-mark="➤">UI/UX Design</button>
         <button className="tag" onClick={() => jump(1)} data-mark="</>">Development</button>
         <button className="tag" onClick={() => jump(3)} data-mark="✎">Graphic Design</button>
+        <button className="tag" onClick={() => jump(2)} data-mark="◇">Product Design</button>
       </div>
       <div className="caption">
         — From early sketches<br />to working apps.<br />

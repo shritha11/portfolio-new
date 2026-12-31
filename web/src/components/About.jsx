@@ -1,13 +1,16 @@
-import React, { useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
+import { typeAbout } from '../typeAbout.js'
 import { filter, reduced } from './useSite.js'
 
 const notes = [
   ['10', 'Development projects', 1],
-  ['02', 'UI/UX case studies', 2],
+  ['03', 'UI/UX case studies', 2],
   ['04', 'Graphic design entries', 3],
 ]
 
 export default function About() {
+  const bio = useRef(null)
+  useEffect(() => typeAbout(bio.current), [])
   const kittenRef = useRef(null)
   const notesRef = useRef(null)
   const tidyRef = useRef(null)
@@ -172,9 +175,8 @@ export default function About() {
           <h2>
             The person<br />behind the pixels
           </h2>
-          <p style={{ fontSize: 'clamp(23px,3vw,42px)', letterSpacing: '-.045em', maxWidth: '44ch' }}>
-            I'm Shritha, a designer and software developer. I like working on the small decisions that shape an
-            experience, from how a worker sees their take-home pay in Kaam to when Pawse suggests a break.
+          <p ref={bio} style={{ fontSize: 'clamp(23px,3vw,42px)', letterSpacing: '-.045em', maxWidth: '44ch' }}>
+            I’m Shritha, a designer who also codes. I study computer science at Loyola Academy in Hyderabad. Take Quad. As a student, I care about more than an attendance percentage. If my attendance drops below 75%, how many classes do I need to attend? I designed the answer into the home screen. That’s the part of product design I love most — finding the question behind a number.
           </p>
           <a className="pin" href="mailto:shrithagoud26@gmail.com">Start a project ↗</a>
         </div>
