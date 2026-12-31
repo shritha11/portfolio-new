@@ -58,6 +58,8 @@ export default function ProjectDialog() {
     .filter((i) => !type || projects[i][8] === type)
   const position = order.indexOf(current) + 1
 
+  const study = g === 2 && Boolean(shots?.[0]?.src)
+  const external = url?.startsWith('https://')
   const gallery = (shots || [])
     .map((shot, k) => {
       const cap = typeof shot === 'string' ? shot : shot.cap
@@ -65,7 +67,9 @@ export default function ProjectDialog() {
       return (
         <figure className="shot" key={cap}>
           {src ? (
-            <img className="real" src={'/' + src} alt={cap} loading="lazy" />
+            <a href={src} target="_blank" rel="noopener">
+              <img className="real" src={src} alt={cap} loading="lazy" />
+            </a>
           ) : (
             <div className="ph" aria-hidden="true">
               <span>📷</span>
@@ -100,14 +104,14 @@ export default function ProjectDialog() {
         {about && desc && desc !== about && <p>{desc}</p>}
         {gallery.length > 0 && (
           <>
-            <h4>Project photos</h4>
-            <div className="gallery">{gallery}</div>
-            <p className="soon">More photos coming soon — screenshots will be added here.</p>
+            <h4>{study ? 'Case study · Recreated previews' : 'Project photos'}</h4>
+            <div className={study ? 'gallery study' : 'gallery'}>{gallery}</div>
+            {!study && <p className="soon">More photos coming soon — screenshots will be added here.</p>}
           </>
         )}
         {url && (
-          <a className="black" target="_blank" rel="noopener" href={'https://' + url + '.vercel.app'}>
-            Open preview ↗
+          <a className="black" target="_blank" rel="noopener" href={external ? url : 'https://' + url + '.vercel.app'}>
+            {external ? 'View case study on Behance' : 'Open preview'} ↗
           </a>
         )}
       </article>
