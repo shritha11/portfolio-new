@@ -532,3 +532,18 @@ dialog .study .shot img.real{display:block;width:100%;height:auto;aspect-ratio:a
 
 dialog .gallery.study.phones{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px 18px}
 dialog .phones .shot{width:100%;max-width:320px;justify-self:center}
+
+::highlight(remaining){color:transparent;text-shadow:none}
+footer .availability{font-size:clamp(18px,2.1vw,32px);line-height:1.4;letter-spacing:-.025em;margin:12px 0 44px;color:var(--cream)}
+.title h1{white-space:nowrap}
+.title h1 span{padding-left:1.99em;color:var(--rose)}
+.title .tag:nth-of-type(1){left:78%;top:-16%}
+.title .tag:nth-of-type(2){left:81%;top:55%}
+.title .tag:nth-of-type(3){right:66%;top:55%}
+.title .tag:nth-of-type(4){left:7%;top:105%;rotate:-6deg;background:var(--cream);animation-delay:-1s}
+@media(max-width:760px){
+ .land .title{font-size:min(11.6vw,7.9svh);left:49%;top:43%}
+ .title .tag:nth-of-type(1){left:65%;top:-19%}
+ .title .tag:nth-of-type(2){left:79%}
+ .title .tag:nth-of-type(3){right:65%}
+}

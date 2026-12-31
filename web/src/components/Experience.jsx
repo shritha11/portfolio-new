@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { reduced } from './useSite.js'
 
 const experience = [
-  ['Oct 2026 – Dec 2026', 'Ebin Tech', 'AI Developer Intern', null],
+  ['Oct 2026 – Dec 2026', 'Ebin Tech', 'UI/UX Designer, Developer & Graphic Designer', 'I worked on PJ Jewellery, Inovic Power Solutions, Inovic ERP and RK Enterprises. I also built backend modules for KitchenBots and designed patient education posters for Dr C Dental Clinic.'],
   ['Feb 2026 – Present', 'Sthiram Services LLP', 'Software Developer Intern', 'I build interactive interfaces and internal tools, with a focus on making everyday tasks easier.'],
   ['May 2025 – Jun 2025', 'Internship Studio', 'UI/UX Intern', 'I mapped user flows, sketched wireframes and developed visual systems and high-fidelity screens for product concepts.'],
 ]

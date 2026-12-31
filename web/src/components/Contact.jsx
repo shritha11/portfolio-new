@@ -23,6 +23,7 @@ export default function Contact() {
         <path className="plane" d="M515 26L592 8 555 75 549 43Z M549 43L592 8" fill="#f3c0db" stroke="#19183f" strokeWidth="3" />
       </svg>
       <a href="mailto:shrithagoud26@gmail.com">Let's talk ↗</a>
+      <p className="availability">I’m open to Product Design and UI/UX Design roles.<br />I’d love to hear what your team is working on.</p>
       <div>
         <a href="mailto:shrithagoud26@gmail.com">shrithagoud26@gmail.com</a>
         <a href="https://www.behance.net/shrithagoud" target="_blank" rel="noopener">Behance ↗</a>

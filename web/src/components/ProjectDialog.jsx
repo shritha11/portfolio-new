@@ -59,35 +59,23 @@ export default function ProjectDialog() {
   const position = order.indexOf(current) + 1
 
   const mobile = img === 'projects/signkriti/home'
-  const illustrated = (mobile || g === 2 || g === 3) && Boolean(shots?.[0]?.src)
+  const illustrated = (img === 'agentiq' || mobile || g === 2 || g === 3) && Boolean(shots?.[0]?.src)
   const poster = g === 3 && illustrated
   const external = url?.startsWith('https://')
-  const gallery = (shots || [])
-    .map((shot, k) => {
-      const cap = typeof shot === 'string' ? shot : shot.cap
-      const src = typeof shot === 'object' && shot.src ? shot.src : null
-      return (
-        <figure className="shot" key={cap}>
-          {src ? (
-            <a href={src} target="_blank" rel="noopener">
-              <img className="real" src={src} alt={cap} loading="lazy" />
-            </a>
-          ) : (
-            <div className="ph" aria-hidden="true">
-              <span>📷</span>
-              <em>{cap}</em>
-            </div>
-          )}
-          <figcaption>{cap}</figcaption>
-        </figure>
-      )
-    })
+  const gallery = (shots || []).filter(shot => shot?.src).map(({src, cap}) => (
+    <figure className="shot" key={src}>
+      <a href={src} target="_blank" rel="noopener">
+        <img className="real" src={src} alt={cap} loading="lazy" />
+      </a>
+      <figcaption>{cap}</figcaption>
+    </figure>
+  ))
 
   return (
     <dialog
       aria-labelledby="title"
       ref={dialogRef}
-      onClose={closeProject}
+      onClose={e => { if (!e.currentTarget.open) closeProject() }}
       onClick={(e) => {
         if (e.target === dialogRef.current) closeProject()
       }}
@@ -106,9 +94,8 @@ export default function ProjectDialog() {
         {about && desc && desc !== about && <p>{desc}</p>}
         {gallery.length > 0 && (
           <>
-            <h4>{mobile ? 'Mobile app · Recreated previews' : poster ? 'Poster artwork · Recreated previews' : illustrated ? 'Case study · Recreated previews' : 'Project photos'}</h4>
+            <h4>{img === 'agentiq' ? 'AgentIQ · Recreated previews' : mobile ? 'Mobile app · Recreated previews' : poster ? 'Poster artwork · Recreated previews' : illustrated ? 'Case study · Recreated previews' : 'Project photos'}</h4>
             <div className={mobile ? 'gallery study phones' : illustrated ? 'gallery study' : 'gallery'}>{gallery}</div>
-            {!illustrated && <p className="soon">More photos coming soon — screenshots will be added here.</p>}
           </>
         )}
         {url && (

@@ -5,11 +5,27 @@
 export const groups = ['All', 'Development', 'UI/UX', 'Graphic design']
 
 export const projects = [
-  ['PJ Jewellery', 1, 'Bridal storefront',
-    'A scroll-driven necklace introduces the collection. I built the React storefront so visitors can shop by occasion, explore a complete bridal look and request a consultation. The project covered the full flow — from browsing individual pieces to assembling a complete bridal set and booking a consultation call.',
-    'pj', 'jewellery-ecom-black',
-    'A luxury jewellery and bridal boutique storefront built with React 19, Vite, React Router, Framer Motion and GSAP. Two product verticals — Fine/Bridal Jewellery and Boutique Apparel — share an animated splash, a scroll-driven necklace intro, editorial "complete the look" pages, cart and wishlist drawers, and an enquiry-based checkout flow.',
-    [{ src: 'projects/pj/1.jpg', cap: 'Hero section with the scroll-driven necklace intro' }, { src: 'projects/pj/2.jpg', cap: 'Shop by occasion — collections laid out as browsable cards' }, { src: 'projects/pj/3.jpg', cap: 'Full bridal look view showing matching pieces together' }], 'client'],
+  ['Quad', 2, 'Campus planning',
+    'Quad helps students decide what to do next when classes, deadlines and attendance requirements compete for attention.',
+    'quad', 'https://www.behance.net/gallery/260724991/Quad-A-Campus-App-That-Tells-You-What-to-Do-Next',
+    'I designed the Today screen around one immediate decision. A student with 54.5% attendance in Operating Systems can see that reaching 75% takes 36 consecutive classes, set reminders and track progress. The desktop view compares subjects, while the mobile flow keeps the next action within reach.',
+    [
+      { src: 'projects/quad/1.webp', cap: 'Wireframes for recovering attendance in one subject' },
+      { src: 'projects/quad/2.webp', cap: 'Today’s priority and class schedule on desktop' },
+      { src: 'projects/quad/3.webp', cap: 'Mobile recovery plan and assignments' },
+      { src: 'projects/quad/4.webp', cap: 'Attendance by subject and the impact of missing a class' }
+    ], 'personal'],
+
+  ['Kaam', 2, 'Gig work',
+    'I traced how a booking fee reaches a worker and audited the Urban Company partner experience. My design shows take-home pay after a flat ₹30 fee, lets workers carry their skill badges between jobs and gives senior workers a role in dispute review.',
+    'kaam', null,
+    'A dignity-first mobile app concept for India\u2019s blue-collar workers, built around a flat ₹30 fee, transparent earnings and worker-owned reputation. I broke down where a worker\u2019s booking money goes, audited the Urban Company partner app for dark patterns, and designed multilingual icon-led onboarding, an earnings dashboard, portable skill badges and a dispute process reviewed by senior workers.',
+    [
+      { src: 'projects/kaam/1.webp', cap: 'Worker dashboard and nearby jobs' },
+      { src: 'projects/kaam/2.webp', cap: 'Four patterns in workers’ experiences' },
+      { src: 'projects/kaam/3.webp', cap: 'Onboarding from language selection to earnings' },
+      { src: 'projects/kaam/4.webp', cap: 'Booking fees and rating requirements' }
+    ], 'personal'],
 
   ['Pawse', 2, 'Digital wellbeing',
     'How do you interrupt a scrolling habit without locking someone out? I interviewed users and compared four wellness apps. Those insights shaped a gentle check-in, a choice of voice or text journaling and a dashboard for tracking moods over time.',
@@ -23,39 +39,23 @@ export const projects = [
       { src: 'projects/pawse/5.webp', cap: 'Themes, wellness tools and community screens' }
     ], 'personal'],
 
+  ['PJ Jewellery', 1, 'Bridal storefront',
+    'A scroll-driven necklace introduces the collection. I built the React storefront so visitors can shop by occasion, explore a complete bridal look and request a consultation. The project covered the full flow — from browsing individual pieces to assembling a complete bridal set and booking a consultation call.',
+    'pj', 'jewellery-ecom-black',
+    'A luxury jewellery and bridal boutique storefront built with React 19, Vite, React Router, Framer Motion and GSAP. Two product verticals — Fine/Bridal Jewellery and Boutique Apparel — share an animated splash, a scroll-driven necklace intro, editorial "complete the look" pages, cart and wishlist drawers, and an enquiry-based checkout flow.',
+    [{ src: 'projects/pj/1.jpg', cap: 'Hero section with the scroll-driven necklace intro' }, { src: 'projects/pj/2.jpg', cap: 'Shop by occasion — collections laid out as browsable cards' }, { src: 'projects/pj/3.jpg', cap: 'Full bridal look view showing matching pieces together' }], 'client'],
+
   ['CineHub', 1, 'Movie discovery',
     'A shared watchlist helps friends decide what to watch. I built a movie discovery platform with personalized recommendations and social viewing features.',
     'cinehub', null,
     'An AI-powered movie discovery and social watching platform built with React, Node.js, Express and Firebase. TMDB powers discovery, Google Gemini recommends films by mood and chats as a movie companion, and Watch Together rooms sync playback with live chat. Viewing-statistics dashboards visualise habits with Recharts.',
-    ['Home screen with personalized recommendations', 'AI mood picker with Gemini recommendations', 'Watch Together room with synced playback', 'Viewing statistics dashboard'], 'personal'],
-
-  ['Kaam', 2, 'Gig work',
-    'I traced how a booking fee reaches a worker and audited the Urban Company partner experience. My design shows take-home pay after a flat ₹30 fee, lets workers carry their skill badges between jobs and gives senior workers a role in dispute review.',
-    'kaam', null,
-    'A dignity-first mobile app concept for India\u2019s blue-collar workers, built around a flat ₹30 fee, transparent earnings and worker-owned reputation. I broke down where a worker\u2019s booking money goes, audited the Urban Company partner app for dark patterns, and designed multilingual icon-led onboarding, an earnings dashboard, portable skill badges and a dispute process reviewed by senior workers.',
-    [
-      { src: 'projects/kaam/1.webp', cap: 'Worker dashboard and nearby jobs' },
-      { src: 'projects/kaam/2.webp', cap: 'Four patterns in workers’ experiences' },
-      { src: 'projects/kaam/3.webp', cap: 'Onboarding from language selection to earnings' },
-      { src: 'projects/kaam/4.webp', cap: 'Booking fees and rating requirements' }
-    ], 'personal'],
-
-  ['Quad', 2, 'Campus planning',
-    'Quad helps students decide what to do next when classes, deadlines and attendance requirements compete for attention.',
-    'quad', 'https://www.behance.net/gallery/260724991/Quad-A-Campus-App-That-Tells-You-What-to-Do-Next',
-    'I designed the Today screen around one immediate decision. A student with 54.5% attendance in Operating Systems can see that reaching 75% takes 36 consecutive classes, set reminders and track progress. The desktop view compares subjects, while the mobile flow keeps the next action within reach.',
-    [
-      { src: 'projects/quad/1.webp', cap: 'Wireframes for recovering attendance in one subject' },
-      { src: 'projects/quad/2.webp', cap: 'Today’s priority and class schedule on desktop' },
-      { src: 'projects/quad/3.webp', cap: 'Mobile recovery plan and assignments' },
-      { src: 'projects/quad/4.webp', cap: 'Attendance by subject and the impact of missing a class' }
-    ], 'personal'],
+    [], 'personal'],
 
   ['Poster & UI collection', 3, 'Event posters and screens',
     'TechXcelerate and Fit India Ride posters sit alongside mobile designs for travel and digital wellbeing.',
     'extraa', null,
     'A collection of event posters and product screens made across college fests and side projects — TechXcelerate and Fit India Ride posters, plus mobile interfaces for travel and digital wellbeing apps.',
-    ['TechXcelerate event poster', 'Fit India Ride campaign poster', 'Travel app screen design', 'Digital wellbeing app screen'], 'personal'],
+    [], 'personal'],
 
   ['Inovic Power Solutions', 1, 'Industrial website',
     'Buyers can explore switchgear, upload technical drawings and track a request by email without creating an account.',
@@ -75,23 +75,27 @@ export const projects = [
     'A website for RK Enterprises, a Hyderabad supplier of professional audio equipment. The site presents the product range clearly and makes it easy for venues and integrators to enquire about bulk orders.',
     ['Homepage with brand and product range', 'Product catalog with categories', 'Enquiry form for bulk orders', 'About and contact pages'], 'client'],
 
-  ['KitchenBots', 1, 'Commercial kitchens',
-    'A product website for commercial barbecue grills and kitchen equipment.',
+  ['KitchenBots', 1, 'Backend development',
+    'I implemented role-based access control (RBAC) so each team could access the records and actions its work required.',
     null, 'kitchen-bots',
-    'A product website for KitchenBots — commercial barbecue grills and kitchen equipment. The site is built around the product photography and spec sheets, helping restaurant owners compare models and request demos.',
-    ['Homepage featuring the grill lineup', 'Product pages with specs and downloads', 'Comparison view across models', 'Demo request form'], 'client'],
+    'At Ebin Tech, I built backend modules for KitchenBots covering leads and enquiries, product and order management, inventory, HR and employee records.',
+    [], 'client'],
 
   ['Eunoia', 1, 'Study companion',
     'Students upload course materials and ask questions about their own notes. I paired a Flutter mobile interface with a Python and FastAPI backend.',
     null, null,
     'An AI-powered study companion. The Flutter frontend lets students upload PDFs, ask questions, generate quizzes and flashcards, and track streaks. The Python FastAPI backend grounds answers with RAG — FAISS vector search, OCR for scanned material, Whisper voice input — and inference runs locally via Ollama with Qwen 2.5 7B.',
-    ['Flutter app — upload materials screen', 'Chat interface asking questions about notes', 'AI-generated quizzes and flashcards', 'FastAPI backend with RAG pipeline'], 'personal'],
+    [], 'personal'],
 
   ['AgentIQ', 1, 'AI creation tools',
-    'A conversational brief turns into a React website and an investor pitch deck. Specialized AI agents work on different parts of the same business idea.',
+    'I built a four-stage workflow for planning, research, code generation and validation with React, Node.js and LangGraph.',
     'agentiq', 'agentiq-psi',
-    'An AI multi-agent platform that turns a natural-language business brief into a working React website and an investor pitch deck. LangChain and LangGraph orchestrate research, planning, architecture, code generation, validation and repair agents, with SSE progress tracking, GitHub integration and ZIP/PPTX exports.',
-    ['Conversational brief intake', 'Generated React website preview', 'Investor pitch deck output', 'Agent coordination view'], 'personal'],
+    'One brief produces a website and a pitch deck. In this example, a furniture brand can revise the shop button in chat, review the deck and open the React project in CodeSandbox.',
+    [
+      { src: 'projects/agentiq/site.webp', cap: 'Editing the furniture storefront through chat' },
+      { src: 'projects/agentiq/deck.webp', cap: 'Reviewing the Form & Function pitch deck' },
+      { src: 'projects/agentiq/code.webp', cap: 'Inspecting the React components and preview in CodeSandbox' }
+    ], 'personal'],
 
   ['SignKriti', 1, 'Android mobile app',
     'Our team trained a model on 958 video sequences to recognize 50 Indian Sign Language signs on the device. MediaPipe tracks hand and body movements, and TensorFlow Lite runs the model.',
@@ -136,7 +140,7 @@ export const projects = [
     'A signing hand, raised dots and a pulse line form a green and saffron S for Signkriti.',
     'signkriti', null,
     'The identity for Signkriti: a signing hand, raised braille dots and a pulse line combine into a green and saffron S. The mark works at app-icon scale and expands into full brand collateral.',
-    ['Logo mark in green and saffron', 'Construction grid and concept', 'App icon and brand collateral'], 'personal'],
+    [], 'personal'],
 ]
 
 // Skills shown in the Launchpad grid. icon: file basename in /icons (no extension) or a literal glyph.
